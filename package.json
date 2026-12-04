@@ -30,17 +30,17 @@
     "pwa:icons": "tsx scripts/make-pwa-icons.ts"
   },
   "dependencies": {
-    "geist": "^1.7.2",
-    "next": "^15.5.28",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "recharts": "^3.10.1",
+    "geist": "^1.9.2",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "tsx": "^4.23.15",
     "typescript": "^5.7.2"
   },
