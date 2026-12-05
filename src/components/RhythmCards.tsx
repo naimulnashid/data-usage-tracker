@@ -41,7 +41,7 @@ export function RhythmCards({ daily, delay }: {
   return (
     <div className="grid grid--2">
       <Card delay={delay} hover={false}>
-        <CardTitle sub="Average day, Saturday first" aside={<RangeMenu value={days} onChange={setDays} label="By day of week range" />}>
+        <CardTitle sub="Average day" aside={<RangeMenu value={days} onChange={setDays} label="By day of week range" />}>
           By day of week
         </CardTitle>
         {week.enough ? (
@@ -59,7 +59,7 @@ export function RhythmCards({ daily, delay }: {
       </Card>
       <Card delay={delay + 60} hover={false}>
         <CardTitle
-          sub="Average day, the last twelve months"
+          sub="Average day, last 12 months"
           aside={
             busiest && (
               <div className="callout">

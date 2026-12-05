@@ -520,12 +520,12 @@ export function SkDonut({ rows, footnote }: { rows: number; footnote?: React.Rea
 export function SkRhythmCards() {
   return (
     <div className="grid grid--2">
-      <SkCard title="By day of week" sub="Average day, Saturday first" aside={<SkRangeMenu />}>
+      <SkCard title="By day of week" sub="Average day" aside={<SkRangeMenu />}>
         <SkPlot height={220} />
       </SkCard>
       <SkCard
         title="By month"
-        sub="Average day, the last twelve months"
+        sub="Average day, last 12 months"
         aside={<SkCallout label="Busiest month" date="November" value="1.2 GB" />}
       >
         <SkPlot height={220} />
