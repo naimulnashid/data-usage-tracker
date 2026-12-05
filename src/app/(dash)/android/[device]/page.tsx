@@ -13,6 +13,7 @@ import { DailyTrendChart, HourlyChart } from '@/components/Charts';
 import { DailyByAppCard } from '@/components/RangedCharts';
 import { LinkIcon } from '@/components/WhereItWent';
 import { ActivityHeatmap } from '@/components/ActivityHeatmap';
+import { RhythmCards } from '@/components/RhythmCards';
 import { BusiestHour } from '@/components/BusiestHour';
 import { AndroidEmpty } from '@/components/AndroidEmpty';
 import { ALL_DAYS } from '@/lib/scope';
@@ -169,6 +170,10 @@ export default async function AndroidPage({
           expandHref={`/android/${device.slug}/activity`}
         />
       </Card>
+
+      <div style={{ height: '1.15rem' }} />
+
+      <RhythmCards daily={data.daily} delay={330} />
 
       <div style={{ height: '1.15rem' }} />
 

@@ -16,6 +16,7 @@ import { BusiestHour } from '@/components/BusiestHour';
 import { RenameApp } from '@/components/RenameApp';
 import { HourlyChart } from '@/components/Charts';
 import { AppDailyCard } from '@/components/RangedCharts';
+import { RhythmCards } from '@/components/RhythmCards';
 import { BackKey } from '@/components/BackKey';
 import { UnmergeButton } from '@/components/AppMenu';
 import { AndroidEmpty } from '@/components/AndroidEmpty';
@@ -142,6 +143,12 @@ export default async function AndroidAppPage({
       </div>
 
       <AppDailyCard daily={app.daily} delay={240} />
+
+      <div style={{ height: '1.15rem' }} />
+
+      {/* The overview's pair, for this app: 0 on a collected day it moved
+          nothing, so the averages compare days, not only its own days. */}
+      <RhythmCards daily={app.daily} delay={270} />
 
       <div style={{ height: '1.15rem' }} />
 

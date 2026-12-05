@@ -16,6 +16,7 @@ import { LinkKinds, NetworkDonut } from '@/components/WhereItWent';
 import { SplitBar } from '@/components/SplitBar';
 import { BusiestHour } from '@/components/BusiestHour';
 import { ActivityHeatmap } from '@/components/ActivityHeatmap';
+import { RhythmCards } from '@/components/RhythmCards';
 import { EmptyState } from '@/components/EmptyState';
 import { ALL_DAYS } from '@/lib/scope';
 import { daySpanLabel } from '@/lib/days';
@@ -184,6 +185,10 @@ export default async function OverviewPage({
           expandHref={`${base}/activity`}
         />
       </Card>
+
+      <div style={{ height: '1.15rem' }} />
+
+      <RhythmCards daily={data.daily} delay={330} />
 
       <div style={{ height: '1.15rem' }} />
 

@@ -39,12 +39,13 @@ how it works, every chart it draws (live, on invented data) and every feature.
 
 The whole Windows overview: totals, the daily trend with its spike days marked,
 a six-month heat map (outlined days were never collected, which is not the same
-as a quiet day), each day split by app, the hour of day, one heavy app set
+as a quiet day), the average day by day of week and by month, each day split by
+app, the hour of day, one heavy app set
 apart from the rest, and where it went, network by network.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/windows-overview-light.webp">
-  <img src="docs/screenshots/windows-overview.webp" alt="The Windows overview, top to bottom: all-time, 30-day, 7-day and latest-day totals; the daily trend with points on spike days; the activity heat map; daily usage by app with its 30-day range menu; usage by hour of day; qBittorrent against everything else; and Wi-Fi against wired with each network on a ring">
+  <img src="docs/screenshots/windows-overview.webp" alt="The Windows overview, top to bottom: all-time, 30-day, 7-day and latest-day totals; the daily trend with points on spike days; the activity heat map; the average day by day of week and by month; daily usage by app with its 30-day range menu; usage by hour of day; qBittorrent against everything else; and Wi-Fi against wired with each network on a ring">
 </picture>
 
 <details>
@@ -70,7 +71,7 @@ and "unnamed" until it has, and the separate programs merged into it.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/windows-app-detail-light.webp">
-  <img src="docs/screenshots/windows-app-detail.webp" alt="An app's detail page: its totals, daily usage with the heaviest day in its subtitle, hour of day, traffic by network, the three programs merged into Microsoft Edge, and the raw SRUM identities grouped under it">
+  <img src="docs/screenshots/windows-app-detail.webp" alt="An app's detail page: its totals, daily usage with the heaviest day in its subtitle, its average day by day of week and by month, hour of day, traffic by network, the three programs merged into Microsoft Edge, and the raw SRUM identities grouped under it">
 </picture>
 
 A phone, in its own accent, with tethering kept apart: the laptop has already
@@ -78,7 +79,7 @@ counted those bytes.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/android-overview-light.webp">
-  <img src="docs/screenshots/android-overview.webp" alt="A phone's overview, top to bottom: totals, trend, heat map, daily usage by app, hour of day, Wi-Fi against mobile data, and the tethering note">
+  <img src="docs/screenshots/android-overview.webp" alt="A phone's overview, top to bottom: totals, trend, heat map, the average day by day of week and by month, daily usage by app, hour of day, Wi-Fi against mobile data, and the tethering note">
 </picture>
 
 </details>
@@ -90,7 +91,9 @@ counted those bytes.
   inserts nothing. A consistent single-file backup is written beside it.
 - **Overview**: all-time, 30-day, 7-day and latest-day totals with upload and
   download; the daily trend with every day well above trend marked; a six-month
-  heat map, expandable to the full history; daily usage by the top eight apps
+  heat map, expandable to the full history; the average day **by day of week**
+  (with its own range menu) beside the average day **by month** over the last
+  twelve months; daily usage by the top eight apps
   with its own 7d / 30d / 90d / All menu; hour of day; an optional "one app vs
   everything else" split; and **where it went**, Wi-Fi against wired with each
   network on a ring, named by watching which network the PC is on.
@@ -98,7 +101,8 @@ counted those bytes.
   table or a grid of cards. **Hide** an app you do not want listed (every total
   still counts it), or **merge** one app into another and separate it again.
 - **App detail** for every app with a shape worth a page: daily usage with its
-  own range menu and the heaviest day, hour of day, traffic by network, the
+  own range menu and the heaviest day, the same day-of-week and month pair for
+  that app, hour of day, traffic by network, the
   programs merged into it, and the raw SRUM identities behind it.
 - **Rename any app and choose its colour**, stored with the history.
 - **Names Windows would show**: versioned install paths, versioned store

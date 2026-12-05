@@ -1,6 +1,6 @@
 import {
   SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkPlot, SkLegend, SkHourly,
-  SkHeatmap, SkBar, SkHalves, SkKinds, SkDonut, SkRangeMenu, SkeletonGap,
+  SkHeatmap, SkBar, SkHalves, SkKinds, SkDonut, SkRangeMenu, SkeletonGap, SkRhythmCards,
 } from '@/components/Skeleton';
 import { WindowsNetworkNote } from '@/components/Notes';
 import { splitAppName, windowsDevice } from '@/lib/queries';
@@ -47,6 +47,8 @@ export default function Loading() {
       >
         <SkHeatmap />
       </SkCard>
+      <SkeletonGap />
+      <SkRhythmCards />
       <SkeletonGap />
       <SkCard title="Daily by app" sub="Top 8 apps stacked; everything else grouped as Other" aside={<SkRangeMenu />}>
         <SkPlot height={380} />

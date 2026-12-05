@@ -1,6 +1,6 @@
 import {
   SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkPlot, SkHourly, SkDataTable,
-  SkRangeMenu, SkeletonGap,
+  SkRangeMenu, SkeletonGap, SkRhythmCards,
 } from '@/components/Skeleton';
 
 /**
@@ -30,6 +30,8 @@ export default function Loading() {
       >
         <SkPlot height={300} />
       </SkCard>
+      <SkeletonGap />
+      <SkRhythmCards />
       <SkeletonGap />
       <SkCard
         title="Hour of day"

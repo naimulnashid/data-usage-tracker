@@ -1,6 +1,6 @@
 import {
   SkPageHead, SkStats, SkStat, SkCard, SkCallout, SkPlot, SkLegend, SkHourly,
-  SkHeatmap, SkBar, SkKinds, SkMask, SkRangeMenu, SkeletonGap,
+  SkHeatmap, SkBar, SkKinds, SkMask, SkRangeMenu, SkeletonGap, SkRhythmCards,
 } from '@/components/Skeleton';
 
 /**
@@ -38,6 +38,8 @@ export default function Loading() {
       >
         <SkHeatmap />
       </SkCard>
+      <SkeletonGap />
+      <SkRhythmCards />
       <SkeletonGap />
       <SkCard title="Daily by app" sub="Top 8 apps stacked; everything else grouped as Other" aside={<SkRangeMenu />}>
         <SkPlot height={380} />

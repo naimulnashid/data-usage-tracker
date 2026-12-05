@@ -532,3 +532,91 @@ export function AppDailyChart({
     </ChartFigure>
   );
 }
+
+/* ------------------------------------------------- weekday and month charts */
+
+/** One column of an average chart: what Onyx's weekdayAverages() and monthAverages() return, flattened. */
+export interface AverageColumnDatum {
+  label: string;
+  title: string;
+  average: number | null;
+  total: number;
+  /** "From 9 Mondays", "From 30 days". */
+  from: string;
+}
+
+/*
+  "By day of week" and "By month": columns of an AVERAGE day, drawn like
+  HourlyChart so they sit near it unnoticed -- its axis, cursor, tooltip shell
+  and peak emphasis. One figure per column, so one shade: the accent. The
+  numbers are Onyx's (lib/onyx/chartRules.ts, copied, never edited); only the
+  look is this dashboard's, until it moves onto Onyx.
+
+  The tooltip gives the average, the total and how many days it rests on, so
+  a column built on two days is not mistaken for one built on twenty. Bars
+  are capped at 56px. `thin` lets the axis drop month labels that would
+  touch, keeping the last; weekdays show every one.
+*/
+function AverageBars({ columns, what, thin = false }: {
+  columns: AverageColumnDatum[];
+  what: string;
+  thin?: boolean;
+}) {
+  const data = columns.map((c) => ({ ...c, plot: c.average ?? 0 }));
+  const peak = data.reduce((m, d) => Math.max(m, d.plot), 0);
+  const best = data.find((d) => d.plot === peak && peak > 0);
+  return (
+    <ChartFigure
+      label={what}
+      summary={best ? `${what}: highest ${best.title}, ${formatBytes(best.plot)} a day on average.` : `${what}: nothing collected.`}
+    >
+      <ResponsiveContainer width="100%" height={220}>
+        <BarChart data={data} margin={{ top: 4, right: 8, left: 4, bottom: 4 }}>
+          <CartesianGrid stroke={GRID} vertical={false} />
+          <XAxis
+            dataKey="label"
+            {...AXIS}
+            tickLine={false}
+            axisLine={false}
+            interval={thin ? 'preserveEnd' : 0}
+            minTickGap={thin ? 10 : 5}
+          />
+          <YAxis tickFormatter={tickBytes} {...AXIS} tickLine={false} axisLine={false} width={64} />
+          <Tooltip
+            cursor={{ fill: 'var(--chart-cursor)' }}
+            content={({ active, payload }) => {
+              const d = payload?.[0]?.payload as AverageColumnDatum | undefined;
+              if (!active || !d || d.average === null) return null;
+              return (
+                <TooltipShell label={d.title}>
+                  <div style={{ color: 'var(--accent-bright)', fontSize: 17, fontWeight: 650 }}>
+                    {formatBytes(d.average)} <span style={{ color: 'var(--text-dim)', fontSize: 14, fontWeight: 400 }}>average</span>
+                  </div>
+                  <div style={{ color: 'var(--text-dim)', marginTop: 5, display: 'grid', gap: 2 }}>
+                    <span>Total {formatBytes(d.total)}</span>
+                    <span>{d.from}</span>
+                  </div>
+                </TooltipShell>
+              );
+            }}
+          />
+          <Bar dataKey="plot" radius={[5, 5, 0, 0]} maxBarSize={56} animationDuration={800} animationEasing="ease-out">
+            {data.map((d, i) => (
+              <Cell key={i} fill="var(--accent)" fillOpacity={d.plot === peak ? 1 : 0.62} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartFigure>
+  );
+}
+
+/** The average day for each day of the week, Saturday first. */
+export function WeekdayChart({ columns }: { columns: AverageColumnDatum[] }) {
+  return <AverageBars columns={columns} what="Average day by day of week" />;
+}
+
+/** The average day of each of the last twelve months. */
+export function MonthChart({ columns }: { columns: AverageColumnDatum[] }) {
+  return <AverageBars columns={columns} what="Average day by month" thin />;
+}

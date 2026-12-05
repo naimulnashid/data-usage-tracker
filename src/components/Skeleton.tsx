@@ -515,3 +515,21 @@ export function SkDonut({ rows, footnote }: { rows: number; footnote?: React.Rea
     </div>
   );
 }
+
+/** "By day of week" beside "By month" (components/RhythmCards.tsx), at the charts' own height. */
+export function SkRhythmCards() {
+  return (
+    <div className="grid grid--2">
+      <SkCard title="By day of week" sub="Average day, Saturday first" aside={<SkRangeMenu />}>
+        <SkPlot height={220} />
+      </SkCard>
+      <SkCard
+        title="By month"
+        sub="Average day, the last twelve months"
+        aside={<SkCallout label="Busiest month" date="November" value="1.2 GB" />}
+      >
+        <SkPlot height={220} />
+      </SkCard>
+    </div>
+  );
+}
