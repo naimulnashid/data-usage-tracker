@@ -219,8 +219,12 @@ export function stackDays(
 
 const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-/** How many recorded days each weekday needs before the chart is drawn: with one, a column is just a day. */
-export const WEEKDAY_MIN_DAYS = 2;
+/**
+ * How many recorded days each weekday needs before the chart is drawn: one, so
+ * the last seven days can be compared (owner, 2026-12-06; it was two, which
+ * left a 7-day range blank).
+ */
+export const WEEKDAY_MIN_DAYS = 1;
 
 /**
  * The weekday chart's height and widest bar. It takes a full row, so seven

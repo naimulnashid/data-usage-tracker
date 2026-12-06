@@ -52,7 +52,7 @@ export function RhythmCards({ daily, delay }: {
           />
         ) : (
           <p className="prose-note">
-            Each day of the week needs {WEEKDAY_MIN_DAYS} collected days to compare; this range
+            Each day of the week needs {WEEKDAY_MIN_DAYS === 1 ? `a collected day` : `${WEEKDAY_MIN_DAYS} collected days`} to compare; this range
             has {week.recordedDays} collected day{week.recordedDays === 1 ? '' : 's'}.
           </p>
         )}
