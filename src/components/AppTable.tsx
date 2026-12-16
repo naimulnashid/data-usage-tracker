@@ -7,7 +7,7 @@ import { colorOf, rawColorOf, type AppColorMap } from '@/lib/app-colors';
 import type { AppIconMap } from '@/lib/app-icons';
 import { AppIcon } from './AppIcon';
 import { AppMenu } from './AppMenu';
-import { AppCard, HiddenToggle, ViewToggle, useAppsView } from './AppsViews';
+import { AppCard, AppSearch, HiddenToggle, NoAppMatches, ViewToggle, useAppSearch, useAppsView } from './AppsViews';
 import { Card, CardTitle } from './Card';
 import { formatBytes, formatCount } from '@/lib/format';
 
@@ -48,6 +48,7 @@ export function AppTable({
   const [expanded, setExpanded] = useState(false);
   const [showHidden, setShowHidden] = useState(false);
   const [view, setView] = useAppsView();
+  const search = useAppSearch(apps, (a) => [a.name, a.baseName, a.key]);
 
   const hiddenCount = apps.filter((a) => a.hidden).length;
   const listed = useMemo(() => (showHidden ? apps : apps.filter((a) => !a.hidden)), [apps, showHidden]);
@@ -62,9 +63,11 @@ export function AppTable({
     The full list is one click away, and the button says how many are left out
     rather than pretending they do not exist.
   */
+  // A search looks through every app, folded and hidden alike: someone
+  // typing a name already knows which app they want.
   const visible = useMemo(
-    () => (expanded ? listed : listed.filter((a) => a.detailed)),
-    [listed, expanded],
+    () => search.found ?? (expanded ? listed : listed.filter((a) => a.detailed)),
+    [search.found, listed, expanded],
   );
 
   const sorted = useMemo(() => {
@@ -119,7 +122,11 @@ export function AppTable({
         Apps
       </CardTitle>
 
-      {view === 'table' ? (
+      <AppSearch query={search.query} setQuery={search.setQuery} box={search.box} />
+
+      {search.found?.length === 0 ? (
+        <NoAppMatches query={search.query} />
+      ) : view === 'table' ? (
         // `app-table` fixes the column widths so the name column absorbs the
         // slack and truncates, instead of the table growing wider than the
         // panel and forcing a horizontal scroll to reach Total.
@@ -196,7 +203,7 @@ export function AppTable({
         </div>
       )}
 
-      {(listed.length > detailedCount || hiddenCount > 0) && <div className="table-more">
+      {!search.found && (listed.length > detailedCount || hiddenCount > 0) && <div className="table-more">
         {listed.length > detailedCount && (
           <>
             <button

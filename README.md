@@ -45,7 +45,7 @@ apart from the rest, and where it went, network by network.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/windows-overview-light.webp">
-  <img src="docs/screenshots/windows-overview.webp" alt="The Windows overview, top to bottom: all-time, 30-day, 7-day and latest-day totals; the daily trend with points on spike days; the activity heat map; the average day by day of week and by month; daily usage by app with its 30-day range menu; usage by hour of day; qBittorrent against everything else; and Wi-Fi against wired with each network on a ring">
+  <img src="docs/screenshots/windows-overview.webp" alt="The Windows overview, top to bottom: all-time, 30-day, 7-day and latest-day totals; the daily trend with points on spike days; the activity heat map; usage by hour of day; the average day by day of week and by month; daily usage by app with its 30-day range menu; qBittorrent against everything else; and Wi-Fi against wired with each network on a ring">
 </picture>
 
 <details>
@@ -56,14 +56,14 @@ own colour.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/windows-apps-light.webp">
-  <img src="docs/screenshots/windows-apps.webp" alt="The By App page: the ten largest apps as stacked download and upload bars, above the app table">
+  <img src="docs/screenshots/windows-apps.webp" alt="The By App page: the ten largest apps as stacked download and upload bars, above the app search and table">
 </picture>
 
 The same list as a grid of cards.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/windows-apps-grid-light.webp">
-  <img src="docs/screenshots/windows-apps-grid.webp" alt="The By App page in grid view: one card per app with its mark, name, total, upload and download, active days and a size bar">
+  <img src="docs/screenshots/windows-apps-grid.webp" alt="The By App page in grid view: one card per app with its mark, name, total, upload and download, and active days">
 </picture>
 
 One app in detail: the networks it used, named as the collector sees them
@@ -79,7 +79,7 @@ counted those bytes.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/android-overview-light.webp">
-  <img src="docs/screenshots/android-overview.webp" alt="A phone's overview, top to bottom: totals, trend, heat map, the average day by day of week and by month, daily usage by app, hour of day, Wi-Fi against mobile data, and the tethering note">
+  <img src="docs/screenshots/android-overview.webp" alt="A phone's overview, top to bottom: totals, trend, heat map, hour of day, the average day by day of week and by month, daily usage by app, Wi-Fi against mobile data, and the tethering note">
 </picture>
 
 </details>
@@ -91,18 +91,19 @@ counted those bytes.
   inserts nothing. A consistent single-file backup is written beside it.
 - **Overview**: all-time, 30-day, 7-day and latest-day totals with upload and
   download; the daily trend with every day well above trend marked; a six-month
-  heat map, expandable to the full history; the average day **by day of week**
-  (with its own range menu) beside the average day **by month** over the last
-  twelve months; daily usage by the top eight apps
-  with its own 7d / 30d / 90d / All menu; hour of day; an optional "one app vs
+  heat map, expandable to the full history; hour of day; the average day
+  **by day of week** (with its own range menu) beside the average day **by
+  month** over the last twelve months; daily usage by the top eight apps
+  with its own 7d / 30d / 90d / All menu; an optional "one app vs
   everything else" split; and **where it went**, Wi-Fi against wired with each
   network on a ring, named by watching which network the PC is on.
 - **By App**: the top 10 as download/upload bars, and every app as a sortable
-  table or a grid of cards. **Hide** an app you do not want listed (every total
+  table or a grid of cards, with a **search** box that also finds the apps
+  folded away or hidden (`/` or Ctrl+F to jump to it). **Hide** an app you do not want listed (every total
   still counts it), or **merge** one app into another and separate it again.
 - **App detail** for every app with a shape worth a page: daily usage with its
-  own range menu and the heaviest day, the same day-of-week and month pair for
-  that app, hour of day, traffic by network, the
+  own range menu and the heaviest day, hour of day, the same day-of-week and
+  month pair for that app, traffic by network, the
   programs merged into it, and the raw SRUM identities behind it.
 - **Rename any app and choose its colour**, stored with the history.
 - **Names Windows would show**: versioned install paths, versioned store
@@ -367,8 +368,8 @@ uploads keep it awake, and the Supabase dashboard restores it if not.
 
 | Page | Shows |
 |---|---|
-| **Overview** | All / 30 days / 7 days / latest day, the daily trend, a six-month heat map, daily usage by app, hour of day, and where it went: Wi-Fi against wired, network by network |
-| **By App** | Every app with enough activity for a detail page, expandable to every app seen, as a table or a grid; click a Top 10 bar or a card to open that app |
+| **Overview** | All / 30 days / 7 days / latest day, the daily trend, a six-month heat map, hour of day, the average day by weekday and by month, daily usage by app, and where it went: Wi-Fi against wired, network by network |
+| **By App** | Every app with enough activity for a detail page, expandable to every app seen, as a table or a grid, with a search over every app; click a Top 10 bar or a card to open that app |
 | **App detail** | One app's daily and hourly usage, networks, and which programs were grouped into it |
 | **Sync Status** | Collector run history, with warnings when it has stopped; jump to any page, or straight to the newest or oldest |
 | **Phone pages** | The same views for each phone |

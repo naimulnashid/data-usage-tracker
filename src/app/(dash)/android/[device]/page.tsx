@@ -173,14 +173,6 @@ export default async function AndroidPage({
 
       <div style={{ height: '1.15rem' }} />
 
-      <RhythmCards daily={data.daily} delay={330} />
-
-      <div style={{ height: '1.15rem' }} />
-
-      <DailyByAppCard ranges={timeline.ranges} colors={colors} icons={icons} delay={300} />
-
-      <div style={{ height: '1.15rem' }} />
-
       <Card delay={380} hover={false}>
         <CardTitle
           sub="Local time on the phone, in Android's two-hour buckets"
@@ -190,6 +182,14 @@ export default async function AndroidPage({
         </CardTitle>
         <HourlyChart data={data.hourly} />
       </Card>
+
+      <div style={{ height: '1.15rem' }} />
+
+      <RhythmCards daily={data.daily} delay={330} />
+
+      <div style={{ height: '1.15rem' }} />
+
+      <DailyByAppCard ranges={timeline.ranges} colors={colors} icons={icons} delay={300} />
 
       <div style={{ height: '1.15rem' }} />
 

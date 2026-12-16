@@ -156,12 +156,6 @@ export default async function AppDetailPage({
 
       <div style={{ height: '1.15rem' }} />
 
-      {/* The overview's pair, for this app: 0 on a collected day it moved
-          nothing, so the averages compare days, not only its own days. */}
-      <RhythmCards daily={app.daily} delay={270} />
-
-      <div style={{ height: '1.15rem' }} />
-
       <Card delay={300} hover={false}>
         <CardTitle
           sub="Local time, summed over all history"
@@ -171,6 +165,12 @@ export default async function AppDetailPage({
         </CardTitle>
         <HourlyChart data={app.hourly} />
       </Card>
+
+      <div style={{ height: '1.15rem' }} />
+
+      {/* The overview's pair, for this app: 0 on a collected day it moved
+          nothing, so the averages compare days, not only its own days. */}
+      <RhythmCards daily={app.daily} delay={270} />
 
       {app.networks.length > 0 && (
         <>

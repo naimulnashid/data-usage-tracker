@@ -40,6 +40,7 @@ import { isSameOrigin } from '../src/lib/same-origin.js';
 import { lastDays, ALL_DAYS } from '../src/lib/scope.js';
 import { LoginThrottle, DEFAULT_THROTTLE } from '../src/lib/login-throttle.js';
 import { checkRename } from '../src/lib/rename-rule.js';
+import { queryWords, searchText, matchesQuery } from '../src/lib/app-search.js';
 import {
   issueSession, verifySession, passwordStatus, MIN_PASSWORD_LENGTH,
 } from '../src/lib/auth.js';
@@ -870,6 +871,17 @@ async function securityChecks(): Promise<void> {
   check('pager: clamps a page past the end', clampPage('99', 12) === 12);
   check('pager: junk is page 1', clampPage('abc', 12) === 1 && clampPage(undefined, 12) === 1 && clampPage('-3', 12) === 1);
   check('pager: floors a fraction', clampPage('4.7', 12) === 4);
+
+  // By App's search (lib/app-search.ts): every name an app answers to.
+  const renamed = searchText(['Browser', 'Microsoft Edge', 'msedge.exe']);
+  check('search: the shown name matches', matchesQuery(renamed, queryWords('brow')));
+  check('search: the name before a rename matches', matchesQuery(renamed, queryWords('EDGE')));
+  check('search: the key matches', matchesQuery(renamed, queryWords('msedge')));
+  check('search: every word, any order', matchesQuery(searchText(['Visual Studio Code']), queryWords('code  visual')));
+  check('search: a missing word fails', !matchesQuery(searchText(['Visual Studio Code']), queryWords('visual basic')));
+  check('search: accents are ignored', matchesQuery(searchText(['Café Finder']), queryWords('cafe')));
+  check('search: spaces alone are no query', queryWords('   ').length === 0);
+  check('search: a missing base name is skipped', searchText(['Edge', undefined, null]) === 'edge');
 }
 
 /**

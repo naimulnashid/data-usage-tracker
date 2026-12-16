@@ -31,8 +31,6 @@ export default function Loading() {
         <SkPlot height={300} />
       </SkCard>
       <SkeletonGap />
-      <SkRhythmCards />
-      <SkeletonGap />
       <SkCard
         title="Hour of day"
         sub="Local time on the phone, in Android's two-hour buckets"
@@ -40,6 +38,8 @@ export default function Loading() {
       >
         <SkHourly />
       </SkCard>
+      <SkeletonGap />
+      <SkRhythmCards />
       <SkeletonGap />
       <SkCard title="By network" sub="Wi-Fi against mobile data for this app alone.">
         <SkDataTable head={['Network', 'Total', 'Share']} rows={2} cells={['Mobile data', '131 GB', 'bar']} />

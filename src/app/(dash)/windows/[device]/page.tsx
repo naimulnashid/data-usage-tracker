@@ -188,14 +188,6 @@ export default async function OverviewPage({
 
       <div style={{ height: '1.15rem' }} />
 
-      <RhythmCards daily={data.daily} delay={330} />
-
-      <div style={{ height: '1.15rem' }} />
-
-      <DailyByAppCard ranges={timeline.ranges} colors={colors} icons={icons} delay={360} />
-
-      <div style={{ height: '1.15rem' }} />
-
       <Card delay={420} hover={false}>
         <CardTitle
           sub="Local time, summed over all history"
@@ -205,6 +197,14 @@ export default async function OverviewPage({
         </CardTitle>
         <HourlyChart data={timeline.hourly} />
       </Card>
+
+      <div style={{ height: '1.15rem' }} />
+
+      <RhythmCards daily={data.daily} delay={330} />
+
+      <div style={{ height: '1.15rem' }} />
+
+      <DailyByAppCard ranges={timeline.ranges} colors={colors} icons={icons} delay={360} />
 
       {showSplit && split.app && (
         <>

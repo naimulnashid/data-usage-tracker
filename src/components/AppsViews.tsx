@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useRouter } from 'next/navigation';
 import type { AppIconMap } from '@/lib/app-icons';
 import { formatBytes } from '@/lib/format';
+import { matchesQuery, queryWords, searchText } from '@/lib/app-search';
 import { AppIcon } from './AppIcon';
-import { GridIcon, TableIcon } from './Icons';
+import { CloseIcon, GridIcon, SearchIcon, TableIcon } from './Icons';
 
 export type AppsView = 'table' | 'grid';
 
@@ -44,6 +45,84 @@ export function ViewToggle({ view, onChange }: { view: AppsView; onChange: (v: A
       </button>
     </div>
   );
+}
+
+/**
+ * By App's search over every app, the ones folded behind "Show all" and the
+ * hidden ones included: those are left out of the page until shown, so the
+ * browser's own find could never reach them, and they are the small apps
+ * most worth searching for. `namesOf` gives every name an app answers to
+ * (lib/app-search.ts). `found` is null while no query is typed.
+ */
+export function useAppSearch<T>(items: T[], namesOf: (item: T) => (string | undefined | null)[]) {
+  const [query, setQuery] = useState('');
+  const box = useRef<HTMLInputElement>(null);
+  // Keyed on items alone: namesOf is a fresh closure every render.
+  const texts = useMemo(() => items.map((i) => searchText(namesOf(i))), [items]);
+  const found = useMemo(() => {
+    const words = queryWords(query);
+    return words.length > 0 ? items.filter((_, n) => matchesQuery(texts[n] ?? '', words)) : null;
+  }, [items, texts, query]);
+
+  // "/" and Ctrl+F go to the box. A Ctrl+F pressed while the box already has
+  // focus is left to the browser, so its own find is one keystroke further.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || document.querySelector('dialog[open]')) return;
+      const t = e.target as HTMLElement | null;
+      const typing = !!t?.closest('input, textarea, select, [contenteditable="true"]');
+      const find = (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'f';
+      const slash = e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !typing;
+      if (!(slash || (find && t !== box.current))) return;
+      e.preventDefault();
+      box.current?.focus();
+      box.current?.select();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return { query, setQuery, box, found };
+}
+
+/** The search row above the list. Esc clears it, a second Esc leaves it. */
+export function AppSearch({
+  query, setQuery, box,
+}: { query: string; setQuery: (q: string) => void; box: RefObject<HTMLInputElement | null> }) {
+  return (
+    <div className="app-search">
+      <SearchIcon size={16} />
+      <input
+        ref={box}
+        type="search"
+        className="app-search-input"
+        placeholder="Search apps"
+        aria-label="Search apps"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape') return;
+          e.preventDefault();
+          if (query) setQuery(''); else e.currentTarget.blur();
+        }}
+        autoComplete="off"
+        spellCheck={false}
+      />
+      {query && (
+        <button
+          type="button" className="app-search-clear" aria-label="Clear search" title="Clear search"
+          onClick={() => { setQuery(''); box.current?.focus(); }}
+        >
+          <CloseIcon size={15} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** What the list says when a search keeps nothing. */
+export function NoAppMatches({ query }: { query: string }) {
+  return <p className="prose-note app-search-empty">No app matches &ldquo;{query.trim()}&rdquo;</p>;
 }
 
 /**

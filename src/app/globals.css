@@ -1560,22 +1560,58 @@ select.chip option { background: var(--tooltip-bg); color: var(--text); }
 
 /* ---------------------------------------------- By App views (3.7.0) */
 
-/* Table / Grid: two icon chips joined into one control. */
+/* A two-way switch (Table / Grid): ONE outlined control, the options split
+   by a hairline, the active one named in the accent. A filled active pill
+   read as a button of its own (owner, 2026-12-16). */
 .view-toggle {
-  display: inline-flex; flex-shrink: 0;
-  padding: 3px; gap: 2px;
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  padding: 3px 2px;
   border: 1px solid var(--border-strong); border-radius: 999px;
+}
+.view-toggle > * { position: relative; }
+.view-toggle > * + *::before {
+  content: ''; position: absolute; left: 0; top: 22%; bottom: 22%;
+  width: 1px; background: var(--border-strong);
 }
 .view-toggle button {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.3rem 0.75rem;
+  padding: 0.3rem 0.8rem;
   border: 0; border-radius: 999px; background: transparent;
   color: var(--text-dim); font: inherit; font-size: var(--fs-small); font-weight: 500;
   cursor: pointer;
-  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease);
 }
 .view-toggle button:hover { color: var(--text); }
-.view-toggle button[data-active='true'] { color: var(--on-accent-fill); background: var(--accent-fill); }
+.view-toggle button[data-active='true'] { color: var(--accent-bright); font-weight: 600; }
+.view-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* By App's search: one full-width row above the list, drawn like the other
+   inputs here, the magnifier inside the box. */
+.app-search {
+  position: relative;
+  display: flex; align-items: center;
+  margin-bottom: 1rem;
+  color: var(--text-faint);
+}
+.app-search > .icon { position: absolute; left: 0.75rem; pointer-events: none; }
+.app-search-input {
+  flex: 1; min-width: 0;
+  font: inherit; font-size: var(--fs-small); color: var(--text);
+  background: var(--bg-inset); border: 1px solid var(--input-border);
+  border-radius: 8px; padding: 0.5rem 2.3rem 0.5rem 2.25rem;
+}
+.app-search-input::placeholder { color: var(--text-faint); }
+.app-search-input::-webkit-search-cancel-button { display: none; }
+.app-search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.app-search-clear {
+  position: absolute; right: 0.35rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  border: 0; border-radius: 6px; background: transparent;
+  color: var(--text-dim); cursor: pointer;
+}
+.app-search-clear:hover { color: var(--text); background: var(--row-hover); }
+.app-search-empty { margin: 0.5rem 0 0; }
 
 /* Each app a card: the logo large, the figures under it. Fluid columns, so
    the grid fills whatever width the page has. */

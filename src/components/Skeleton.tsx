@@ -462,6 +462,15 @@ export function SkRangeMenu() {
   );
 }
 
+/** By App's search row (components/AppsViews.tsx), empty: the real box, inert. */
+export function SkAppSearch() {
+  return (
+    <div className="app-search" aria-hidden>
+      <input className="app-search-input" placeholder="Search apps" disabled tabIndex={-1} />
+    </div>
+  );
+}
+
 /** The Apps card's Table / Grid switch (components/AppsViews.tsx). */
 export function SkViewToggle() {
   return (

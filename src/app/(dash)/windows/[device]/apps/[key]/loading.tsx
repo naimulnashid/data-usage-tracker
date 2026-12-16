@@ -31,8 +31,6 @@ export default function Loading() {
         <SkPlot height={300} />
       </SkCard>
       <SkeletonGap />
-      <SkRhythmCards />
-      <SkeletonGap />
       <SkCard
         title="Hour of day"
         sub="Local time, summed over all history"
@@ -40,6 +38,8 @@ export default function Loading() {
       >
         <SkHourly />
       </SkCard>
+      <SkeletonGap />
+      <SkRhythmCards />
       <SkeletonGap />
       <SkCard title="By network" sub="Which network this app used. Unnamed profiles fill in as the collector sees them again.">
         <SkDataTable head={['Network', 'Total', 'Share']} rows={5} cells={['HomeNet-5G', '131 GB', 'bar']} />

@@ -39,6 +39,14 @@ export default function Loading() {
         <SkHeatmap />
       </SkCard>
       <SkeletonGap />
+      <SkCard
+        title="Hour of day"
+        sub="Local time on the phone, in Android's two-hour buckets"
+        aside={<SkCallout label="Busiest hour" date="20:00-22:00" value="28.8 GB" />}
+      >
+        <SkHourly />
+      </SkCard>
+      <SkeletonGap />
       <SkRhythmCards />
       <SkeletonGap />
       <SkCard title="Daily by app" sub="Top 8 apps stacked; everything else grouped as Other" aside={<SkRangeMenu />}>
@@ -47,14 +55,6 @@ export default function Loading() {
           logo
           items={['YouTube', 'Instagram', 'Netflix', 'Google Play Store', 'Chrome', 'WhatsApp', 'Spotify', 'Google Play services', 'Other']}
         />
-      </SkCard>
-      <SkeletonGap />
-      <SkCard
-        title="Hour of day"
-        sub="Local time on the phone, in Android's two-hour buckets"
-        aside={<SkCallout label="Busiest hour" date="20:00-22:00" value="28.8 GB" />}
-      >
-        <SkHourly />
       </SkCard>
       <SkeletonGap />
       <SkCard title="Where it went">

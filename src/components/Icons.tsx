@@ -148,3 +148,22 @@ export function SplitIcon(p: IconProps) {
     </Svg>
   );
 }
+
+/** A magnifier: search. */
+export function SearchIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="10.5" cy="10.5" r="6" />
+      <path d="M15 15l5 5" />
+    </Svg>
+  );
+}
+
+/** A cross: clear or close. */
+export function CloseIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </Svg>
+  );
+}

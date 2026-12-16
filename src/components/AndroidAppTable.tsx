@@ -7,7 +7,7 @@ import type { AppIconMap } from '@/lib/app-icons';
 import { colorOf, rawColorOf, type AppColorMap } from '@/lib/app-colors';
 import { AppIcon } from './AppIcon';
 import { AppMenu } from './AppMenu';
-import { AppCard, HiddenToggle, ViewToggle, useAppsView } from './AppsViews';
+import { AppCard, AppSearch, HiddenToggle, NoAppMatches, ViewToggle, useAppSearch, useAppsView } from './AppsViews';
 import { Card, CardTitle } from './Card';
 import { formatBytes } from '@/lib/format';
 
@@ -56,10 +56,15 @@ export function AndroidAppTable({
   const [expanded, setExpanded] = useState(false);
   const [showHidden, setShowHidden] = useState(false);
   const [view, setView] = useAppsView();
+  const search = useAppSearch(apps, (a) => [a.name, a.baseName]);
 
   const hiddenCount = apps.filter((a) => a.hidden).length;
   const listed = useMemo(() => (showHidden ? apps : apps.filter((a) => !a.hidden)), [apps, showHidden]);
-  const visible = useMemo(() => (expanded ? listed : listed.slice(0, TOP)), [listed, expanded]);
+  // A search looks through every app, folded and hidden alike.
+  const visible = useMemo(
+    () => search.found ?? (expanded ? listed : listed.slice(0, TOP)),
+    [search.found, listed, expanded],
+  );
   const candidates = useMemo(() => apps.map((a) => ({ key: String(a.uid), name: a.name })), [apps]);
 
   const hrefOf = (a: AndroidApp) => (earnsDetail(a.total, a.days) ? `${base}/apps/${a.uid}` : undefined);
@@ -98,7 +103,11 @@ export function AndroidAppTable({
         Apps
       </CardTitle>
 
-      {view === 'table' ? (
+      <AppSearch query={search.query} setQuery={search.setQuery} box={search.box} />
+
+      {search.found?.length === 0 ? (
+        <NoAppMatches query={search.query} />
+      ) : view === 'table' ? (
         <div className="table-wrap">
           <table className="app-table" id="android-app-table">
             <thead>
@@ -157,7 +166,7 @@ export function AndroidAppTable({
         </div>
       )}
 
-      {(listed.length > TOP || hiddenCount > 0) && (
+      {!search.found && (listed.length > TOP || hiddenCount > 0) && (
         <div className="table-more">
           {listed.length > TOP && (
             <>

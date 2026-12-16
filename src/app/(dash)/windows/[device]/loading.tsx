@@ -48,6 +48,14 @@ export default function Loading() {
         <SkHeatmap />
       </SkCard>
       <SkeletonGap />
+      <SkCard
+        title="Hour of day"
+        sub="Local time, summed over all history"
+        aside={<SkCallout label="Busiest hour" date="21:00" value="56.0 GB" />}
+      >
+        <SkHourly />
+      </SkCard>
+      <SkeletonGap />
       <SkRhythmCards />
       <SkeletonGap />
       <SkCard title="Daily by app" sub="Top 8 apps stacked; everything else grouped as Other" aside={<SkRangeMenu />}>
@@ -56,14 +64,6 @@ export default function Loading() {
           logo
           items={['qBittorrent', 'Microsoft Edge', 'Google Drive', 'Microsoft Teams', 'Chrome', 'Discord', 'Node.js', 'VS Code', 'Other']}
         />
-      </SkCard>
-      <SkeletonGap />
-      <SkCard
-        title="Hour of day"
-        sub="Local time, summed over all history"
-        aside={<SkCallout label="Busiest hour" date="21:00" value="56.0 GB" />}
-      >
-        <SkHourly />
       </SkCard>
       {split && (
         <>

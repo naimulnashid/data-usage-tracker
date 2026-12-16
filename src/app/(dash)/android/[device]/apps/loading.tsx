@@ -1,5 +1,5 @@
 import {
-  SkPageHead, SkCard, SkPlot, SkViewToggle, SkeletonGap, SkeletonTable,
+  SkPageHead, SkCard, SkPlot, SkViewToggle, SkAppSearch, SkeletonGap, SkeletonTable,
 } from '@/components/Skeleton';
 
 /**
@@ -24,6 +24,7 @@ export default function Loading() {
         title="Apps"
         aside={<SkViewToggle />}
       >
+        <SkAppSearch />
         <SkeletonTable rows={11} columns={5} />
       </SkCard>
     </>

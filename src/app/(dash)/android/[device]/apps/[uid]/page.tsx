@@ -146,12 +146,6 @@ export default async function AndroidAppPage({
 
       <div style={{ height: '1.15rem' }} />
 
-      {/* The overview's pair, for this app: 0 on a collected day it moved
-          nothing, so the averages compare days, not only its own days. */}
-      <RhythmCards daily={app.daily} delay={270} />
-
-      <div style={{ height: '1.15rem' }} />
-
       <Card delay={300} hover={false}>
         <CardTitle
           sub="Local time on the phone, in Android's two-hour buckets"
@@ -161,6 +155,12 @@ export default async function AndroidAppPage({
         </CardTitle>
         <HourlyChart data={app.hourly} />
       </Card>
+
+      <div style={{ height: '1.15rem' }} />
+
+      {/* The overview's pair, for this app: 0 on a collected day it moved
+          nothing, so the averages compare days, not only its own days. */}
+      <RhythmCards daily={app.daily} delay={270} />
 
       {app.byNetwork.length > 0 && (
         <>
