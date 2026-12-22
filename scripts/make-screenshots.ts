@@ -139,6 +139,17 @@ function demoAppNames(): Map<string, string[]> {
   }
 }
 
+/** Hours since the demo history's last successful collector run. */
+function hoursSinceDemoRun(): number {
+  const db = new DatabaseSync(path.join(DEMO_DIR, 'data-usage.db'), { readOnly: true });
+  try {
+    const { t } = db.prepare("SELECT MAX(started_at) t FROM sync_log WHERE status = 'success'").get() as { t: string | null };
+    return t ? (Date.now() - Date.parse(t)) / 3_600_000 : Infinity;
+  } finally {
+    db.close();
+  }
+}
+
 /** The files in `dir` that would serve `names`, as the dashboard matches them. */
 function logoFilesFor(dir: string, names: string[]): string[] {
   const byStem = new Map<string, string>();
@@ -272,6 +283,11 @@ function startDemoServer(password: string): ChildProcess {
 async function main(): Promise<void> {
   if (!fs.existsSync(DEMO_CONFIG)) {
     throw new Error(`No demo data at ${DEMO_DIR}. Run \`npm run demo:data\` first.`);
+  }
+  // Old demo data still loads, but every overview then carries the red
+  // "collector may be stalled" badge, which appears after 48 hours.
+  if (hoursSinceDemoRun() > 24) {
+    throw new Error(`The demo data at ${DEMO_DIR} is over a day old. Run \`npm run demo:data\` again.`);
   }
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
     throw new Error('No build. Run `npm run build` first; the shots show the built dashboard.');
