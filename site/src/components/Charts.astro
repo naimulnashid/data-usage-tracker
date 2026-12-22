@@ -48,6 +48,34 @@ const ranges = [
       </article>
 
       <article class="viz">
+        <header><h3>Hour of day</h3><span class="where">Overview · App detail</span></header>
+        <p>Local time, summed over all history. A phone reports in Android's two-hour buckets.</p>
+        <div class="chart" id="v-hour"></div>
+      </article>
+
+      <div class="pair">
+        <article class="viz">
+          <header><h3>By day of week</h3><span class="where">Overview · App detail</span></header>
+          <div class="viz-bar">
+            <p>The average day, never a total: a range can hold five Mondays and four Sundays.</p>
+            <label class="range"><Icon name="clock" /><span class="visually-hidden">Range</span>
+              <select id="r-week">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select>
+            </label>
+          </div>
+          <div class="chart" id="v-week"></div>
+        </article>
+
+        <article class="viz">
+          <header><h3>By month</h3><span class="where">Overview · App detail</span></header>
+          <div class="viz-bar">
+            <p>The average day of each of the last twelve months, over the days collected.</p>
+            <div class="callout" id="month-callout"></div>
+          </div>
+          <div class="chart" id="v-month"></div>
+        </article>
+      </div>
+
+      <article class="viz">
         <header>
           <h3>Daily usage by app</h3>
           <span class="where">Overview</span>
@@ -60,12 +88,6 @@ const ranges = [
         </div>
         <div class="chart" id="v-stack"></div>
         <div class="legend" id="v-stack-legend"></div>
-      </article>
-
-      <article class="viz">
-        <header><h3>Hour of day</h3><span class="where">Overview · App detail</span></header>
-        <p>Local time, summed over all history. A phone reports in Android's two-hour buckets.</p>
-        <div class="chart" id="v-hour"></div>
       </article>
 
       <article class="viz">

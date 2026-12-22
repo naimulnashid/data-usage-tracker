@@ -48,6 +48,12 @@
 .charts-head > div:first-child { flex: 1 1 520px; }
 .charts-head .section-lede { margin-bottom: 0; }
 .gallery { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+/* Two cards that belong together, half width each: By day of week and By month. */
+.pair { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pair .viz { display: flex; flex-direction: column; }
+.pair .chart { margin-top: auto; }
+.pair .callout { flex: none; }
 .viz { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow); min-width: 0; }
 .viz header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .viz h3 { font-size: var(--fs-h2); font-weight: 600; }

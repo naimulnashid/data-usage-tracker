@@ -5,6 +5,9 @@
   drawing follows the dashboard's own (src/components/Charts.tsx).
 */
 
+// The dashboard's own averaging, not a copy: vercel.json watches the file.
+import { monthAverages, weekdayAverages, weekdayCount } from '../../../src/lib/onyx/chartRules';
+
 /** The theme on screen: the visitor's choice (ThemeToggle.astro), or the system's. */
 function currentTheme() {
   const chosen = document.documentElement.dataset.theme;
@@ -414,6 +417,43 @@ function drawHour(d) {
     <div class="legend"><span><i style="background:var(--down)"></i>Download</span><span><i style="background:var(--up)"></i>Upload</span></div>`;
 }
 
+const iso = (d) => d.toISOString().slice(0, 10);
+
+/** One bar per weekday or month, the highest at full strength (the dashboard's AverageBars). */
+function drawAverages(id, columns, what) {
+  const W = widthOf(id, 380), H = 250, L = 72, R = 6, T = 10, B = 32;
+  const peak = Math.max(...columns.map((c) => c.average ?? 0));
+  const max = niceMax(peak * 1.05);
+  const slot = (W - L - R) / columns.length;
+  const bw = Math.min(56, slot * 0.72);
+  const y = (v) => H - B - ((H - B - T) * v) / max;
+  // Twelve month names need about 40 px each; below that, every other one, the latest always.
+  const thin = slot < 40 ? 2 : 1;
+  let s = '';
+  columns.forEach((c, i) => {
+    const mid = L + slot * i + slot / 2;
+    if ((columns.length - 1 - i) % thin === 0) s += `<text x="${mid}" y="${H - 6}" text-anchor="middle">${c.label}</text>`;
+    if (c.average === null) return;
+    const tip = `<b>${esc(c.title)}</b><span style="color:var(--accent-bright);font-weight:650;font-size:var(--fs-small)">${fmt(c.average)}</span> average<div>Total ${fmt(c.total)}</div><div>${esc(c.from)}</div>`;
+    s += `<rect class="draw" style="animation-delay:${i * 40}ms" x="${mid - bw / 2}" y="${y(c.average)}" width="${bw}" height="${y(0) - y(c.average)}" rx="4" fill="var(--accent)" fill-opacity="${c.average === peak ? 1 : 0.62}" data-tip="${esc(tip)}"/>`;
+  });
+  const best = columns.find((c) => c.average === peak);
+  document.getElementById(id).innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${what}: highest ${esc(best.title)}, ${fmt(peak)} a day on average">${yAxis(max, L, W - R, T, H - B)}${s}</svg>`;
+}
+
+function drawWeek(d) {
+  const points = d.days.slice(-rangeDays('r-week', d.days.length)).map((x) => ({ date: iso(x.date), value: x.total }));
+  drawAverages('v-week', weekdayAverages(points).columns.map((c) => ({ ...c, title: c.name, from: `From ${weekdayCount(c)}` })), 'Average day by day of week');
+}
+
+function drawMonth(d) {
+  const year = monthAverages(d.days.map((x) => ({ date: iso(x.date), value: x.total })));
+  drawAverages('v-month', year.columns.map((c) => ({ ...c, from: `From ${c.days} days` })), 'Average day by month');
+  document.getElementById('month-callout').innerHTML =
+    `<span class="callout-label">Busiest month</span><span class="callout-date">${year.busiest.title.split(' ')[0]}</span><div class="callout-value">${fmt(year.busiest.average)}</div>`;
+}
+
 function drawTop(d) {
   const W = widthOf('v-top'), L = 220, R = 26, rowH = 36, T = 4;
   const apps = d.apps.slice(0, 10);
@@ -661,7 +701,7 @@ function drawTable(d) {
 let device = 'windows';
 function drawAll() {
   const d = DATA[device];
-  drawStats(d); drawTrend(d); drawHeat(d, false); drawStack(d); drawHour(d);
+  drawStats(d); drawTrend(d); drawHeat(d, false); drawStack(d); drawHour(d); drawWeek(d); drawMonth(d);
   drawTop(d); drawAppDay(d); drawSplit(); drawWhere(d, device); drawTable(d);
 }
 
@@ -695,6 +735,7 @@ document.querySelectorAll('#device-seg [role="radio"]').forEach((b) => b.addEven
 // ?device=android opens the gallery on the phone, so either view can be linked.
 if (new URLSearchParams(location.search).get('device') === 'android') pickDevice(document.querySelector('#device-seg [data-device="android"]'));
 document.getElementById('r-stack').addEventListener('change', () => drawStack(DATA[device]));
+document.getElementById('r-week').addEventListener('change', () => drawWeek(DATA[device]));
 document.getElementById('r-appday').addEventListener('change', () => drawAppDay(DATA[device]));
 // The heat-map ramp is per theme; ThemeToggle.astro says when it changes.
 document.addEventListener('themechange', () => drawAll());

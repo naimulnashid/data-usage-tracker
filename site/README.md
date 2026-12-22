@@ -53,7 +53,8 @@ the security headers and when to build at all.
   their shapes through style attributes.
 - **A push builds only when the site could have changed**: something under
   `site/`, `docs/screenshots/`, `docs/social-preview.png` or the root
-  `package.json` (the footer's version) differs from the last successful
+  `package.json` (the footer's version) or `src/lib/onyx/chartRules.ts` (the
+  weekday and month averages, imported rather than copied) differs from the last successful
   deployment (`ignoreCommand`; exit 0 skips). With no previous deployment it
   builds. Any other folder the site starts reading from must be added to that
   list.
