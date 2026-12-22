@@ -19,14 +19,20 @@ const nav = [
       <span>Data Usage Tracker</span>
     </a>
 
+    <!-- Links on the left, actions on the right: Onyx's top bar order. -->
+    <nav class="nav-wide" aria-label="Main">
+      <ul>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+
     <div class="header-end">
-      <nav class="nav-wide" aria-label="Main">
-        <ul>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
-      </nav>
       <ThemeToggle />
       <a class="button button-secondary header-github" href={LINKS.repo}>
         <Icon name="github" />
         GitHub
+      </a>
+      <a class="button button-primary header-setup" href={LINKS.setup}>
+        <Icon name="download" />
+        Set it up
       </a>
       <!-- Phones: a disclosure menu that works without JavaScript; the script
            only closes it after a link is chosen. -->
@@ -38,6 +44,7 @@ const nav = [
         <nav aria-label="Main">
           <ul>
             {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            <li><a href={LINKS.setup}><Icon name="download" /> Set it up</a></li>
             <li><a href={LINKS.repo}><Icon name="github" /> GitHub</a></li>
           </ul>
         </nav>
@@ -73,12 +80,12 @@ const nav = [
   .header-inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 24px;
     min-height: var(--topbar-min-h);
   }
 
   .header-end {
+    margin-left: auto;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -90,7 +97,7 @@ const nav = [
     align-items: center;
     gap: 11px;
     color: var(--text);
-    font-size: 1.125rem;
+    font-size: var(--fs-body);
     font-weight: 600;
     letter-spacing: -0.02em;
     text-decoration: none;
@@ -108,7 +115,7 @@ const nav = [
 
   .nav-wide {
     display: none;
-    margin-right: 12px;
+    margin-left: 12px;
   }
 
   .nav-wide ul {
@@ -118,7 +125,7 @@ const nav = [
 
   .nav-wide a {
     color: var(--text-dim);
-    font-size: 0.9375rem;
+    font-size: var(--fs-small);
     font-weight: 500;
     text-decoration: none;
     transition: color var(--dur-fast) var(--ease);
@@ -128,11 +135,12 @@ const nav = [
     color: var(--text);
   }
 
-  .header-github {
+  .header-github,
+  .header-setup {
     display: none;
     min-height: 40px;
     padding: 8px 15px;
-    font-size: 0.9375rem;
+    font-size: var(--fs-small);
   }
 
   .nav-narrow summary {
@@ -197,7 +205,8 @@ const nav = [
 
   @media (min-width: 1000px) {
     .nav-wide,
-    .header-github {
+    .header-github,
+    .header-setup {
       display: inline-flex;
     }
 

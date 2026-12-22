@@ -4,8 +4,8 @@ import Shot from './Shot.astro';
 import { screenshot } from '../lib/screenshots';
 import { LINKS } from '../lib/site';
 
-const widths = [640, 960, 1280, 1600];
-const sizes = '(min-width: 1180px) 1040px, calc(100vw - 48px)';
+const widths = [640, 960, 1280, 1600, 1920, 2560];
+const sizes = '(min-width: 1480px) 1260px, calc(90vw - 72px)';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -60,8 +60,8 @@ const sizes = '(min-width: 1180px) 1040px, calc(100vw - 48px)';
 
 <style>
   .hero {
-    padding-top: clamp(48px, 8vw, 96px);
-    padding-bottom: clamp(56px, 8vw, 104px);
+    padding-top: clamp(28px, 2.6vw, 44px);
+    padding-bottom: clamp(36px, 3.4vw, 56px);
     background:
       radial-gradient(900px 560px at 4% -12%, var(--laptop-glow), transparent 70%),
       radial-gradient(760px 560px at 100% 52%, var(--phone-glow), transparent 70%);
@@ -86,12 +86,12 @@ const sizes = '(min-width: 1180px) 1040px, calc(100vw - 48px)';
   .hero-lead {
     margin-top: 22px;
     color: var(--text-dim);
-    font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+    font-size: var(--fs-h2);
     line-height: 1.5;
   }
 
   /* One line where it fits; below that it wraps like any paragraph. */
-  @media (min-width: 1100px) {
+  @media (min-width: 1240px) {
     .hero-lead {
       white-space: nowrap;
     }
@@ -109,7 +109,7 @@ const sizes = '(min-width: 1180px) 1040px, calc(100vw - 48px)';
     padding: 0;
     list-style: none;
     color: var(--text-dim);
-    font-size: 0.9375rem;
+    font-size: var(--fs-small);
     font-weight: 500;
   }
 
@@ -128,7 +128,7 @@ const sizes = '(min-width: 1180px) 1040px, calc(100vw - 48px)';
   /* The laptop's overview in front, a phone's behind it, raised and to the right. */
   .hero-shots {
     position: relative;
-    margin-top: clamp(48px, 7vw, 76px);
+    margin-top: clamp(28px, 2.6vw, 44px);
     padding-top: clamp(28px, 4vw, 52px);
   }
 
@@ -148,7 +148,7 @@ const sizes = '(min-width: 1180px) 1040px, calc(100vw - 48px)';
   .hero-shots figcaption {
     margin-top: 16px;
     color: var(--text-faint);
-    font-size: 0.875rem;
+    font-size: var(--fs-small);
   }
 
   @media (max-width: 640px) {

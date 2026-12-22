@@ -193,6 +193,12 @@ const HEAT = {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/** A chart is drawn at its card's real width, so one unit is one pixel and its text is the size the style says. */
+const widthOf = (id, least = 640) => Math.max(least, document.getElementById(id).clientWidth);
+
+/** One date label in this many, so they stay about 110 px apart. */
+const every = (days, width) => Math.max(1, Math.ceil(days / Math.floor(width / 110)));
+
 /** A top for a four-tick axis whose ticks are round: steps of 1, 2, 2.5 or 5. */
 function niceMax(v) {
   const raw = v / 4;
@@ -207,15 +213,15 @@ function yAxis(max, x0, x1, y0, y1, ticks = 4) {
     const v = (max * i) / ticks;
     const y = y1 - ((y1 - y0) * i) / ticks;
     s += `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="var(--grid)" />`;
-    s += `<text x="${x0 - 8}" y="${y + 4}" text-anchor="end">${i === 0 ? '0 B' : esc(fmt(v))}</text>`;
+    s += `<text x="${x0 - 8}" y="${y + 5}" text-anchor="end">${i === 0 ? '0 B' : esc(fmt(v))}</text>`;
   }
   return s;
 }
 
-function xDates(days, x, y, every) {
+function xDates(days, x, y, step) {
   let s = '';
   days.forEach((d, i) => {
-    if (i % every === every - 1) s += `<text x="${x(i)}" y="${y}" text-anchor="middle">${fmtDay(d.date)}</text>`;
+    if (i % step === step - 1) s += `<text x="${x(i)}" y="${y}" text-anchor="middle">${fmtDay(d.date)}</text>`;
   });
   return s;
 }
@@ -244,7 +250,7 @@ function drawStats(d) {
     return `<div class="stat"><div class="stat-label">${label}</div>
       <div class="stat-value"><span data-count="${num}">${num}</span><small>${unit}</small></div>
       <div class="stat-sub">↑ ${fmt(t.tx)} &nbsp; ↓ ${fmt(t.rx)}</div>
-      ${foot ? `<div class="stat-sub" style="color:var(--text-faint);font-size:12px">${esc(foot)}</div>` : ''}</div>`;
+      ${foot ? `<div class="stat-sub" style="color:var(--text-faint)">${esc(foot)}</div>` : ''}</div>`;
   }).join('');
   countUp(document.querySelectorAll('#v-stats [data-count]'));
 }
@@ -297,7 +303,7 @@ function runs(days) {
 }
 
 function drawTrend(d) {
-  const W = 1000, H = 270, L = 56, R = 8, T = 10, B = 26;
+  const W = widthOf('v-trend'), H = 300, L = 72, R = 22, T = 10, B = 32;
   const days = d.days;
   const known = days.filter((x) => x.total !== null);
   const mean = known.reduce((s, x) => s + x.total, 0) / known.filter((x) => x.total > 0).length;
@@ -318,13 +324,13 @@ function drawTrend(d) {
   if (gapRuns.length) {
     const gx0 = x(gapRuns[0] - 1), gx1 = x(gapRuns[gapRuns.length - 1] + 1);
     gap = `<rect x="${gx0}" y="${T}" width="${gx1 - gx0}" height="${H - B - T}" fill="var(--grid)" opacity="0.5"/>
-      <text x="${(gx0 + gx1) / 2}" y="${T + 14}" text-anchor="middle">not collected</text>`;
+      <text x="${(gx0 + gx1) / 2}" y="${T + 18}" text-anchor="middle">not collected</text>`;
   }
   const spikes = days.map((dd, i) => (dd.total !== null && dd.total > spikeAt ? `<circle cx="${x(i)}" cy="${y(dd.total)}" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2" class="fade"/>` : '')).join('');
   const hits = days.map((dd, i) => {
     const tip = dd.total === null
       ? `<b>${fmtDayLong(dd.date)}</b>No data collected`
-      : `<b>${fmtDayLong(dd.date)}</b><span style="color:${dd.total > spikeAt ? 'var(--danger)' : 'var(--accent-bright)'};font-weight:650;font-size:15px">${fmt(dd.total)}</span>${dd.total > spikeAt ? ' <small>above trend</small>' : ''}`;
+      : `<b>${fmtDayLong(dd.date)}</b><span style="color:${dd.total > spikeAt ? 'var(--danger)' : 'var(--accent-bright)'};font-weight:650;font-size:var(--fs-small)">${fmt(dd.total)}</span>${dd.total > spikeAt ? ' <small>above trend</small>' : ''}`;
     const w = (W - L - R) / (days.length - 1);
     return `<rect x="${x(i) - w / 2}" y="${T}" width="${w}" height="${H - B - T}" fill="transparent" data-tip="${esc(tip)}"/>`;
   }).join('');
@@ -335,12 +341,12 @@ function drawTrend(d) {
       <defs><linearGradient id="g-trend" x1="0" x2="0" y1="0" y2="1">
         <stop offset="0" stop-color="var(--accent)" stop-opacity="0.35"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
       </linearGradient></defs>
-      ${yAxis(max, L, W - R, T, H - B)}${gap}${paths}${spikes}${xDates(days, x, H - 6, 10)}${hits}
+      ${yAxis(max, L, W - R, T, H - B)}${gap}${paths}${spikes}${xDates(days, x, H - 6, every(days.length, W - L - R))}${hits}
     </svg>`;
 }
 
 function drawStack(d) {
-  const W = 1000, H = 270, L = 56, R = 8, T = 10, B = 26;
+  const W = widthOf('v-stack'), H = 300, L = 72, R = 22, T = 10, B = 32;
   const n = rangeDays('r-stack', d.days.length);
   const days = d.days.slice(-n);
   const ranked = d.apps.map((a) => ({ ...a, series: a.series.slice(-n), total: a.series.slice(-n).reduce((s, v) => s + (v ?? 0), 0) }))
@@ -373,13 +379,13 @@ function drawStack(d) {
   }).join('');
   document.getElementById('v-stack').innerHTML =
     `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily usage by app over ${days.length} days, eight largest apps stacked with the rest as Other">
-      ${yAxis(max, L, W - R, T, H - B)}${layers}${xDates(days, x, H - 6, Math.max(1, Math.round(days.length / 10)))}${hits}</svg>`;
+      ${yAxis(max, L, W - R, T, H - B)}${layers}${xDates(days, x, H - 6, every(days.length, W - L - R))}${hits}</svg>`;
   document.getElementById('v-stack-legend').innerHTML =
     series.map((se) => `<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join('');
 }
 
 function drawHour(d) {
-  const W = 1000, H = 270, L = 56, R = 6, T = 8, B = 24;
+  const W = widthOf('v-hour'), H = 300, L = 72, R = 6, T = 10, B = 32;
   const cfg = d.cfg;
   const n = cfg.hourShape.length;
   const total = d.days.reduce((s, x) => s + (x.total ?? 0), 0);
@@ -409,15 +415,15 @@ function drawHour(d) {
 }
 
 function drawTop(d) {
-  const W = 1000, L = 180, R = 14, rowH = 32, T = 4;
+  const W = widthOf('v-top'), L = 220, R = 26, rowH = 36, T = 4;
   const apps = d.apps.slice(0, 10);
-  const H = T + apps.length * rowH + 24;
+  const H = T + apps.length * rowH + 30;
   const max = niceMax(apps[0].total * 1.04);
   const x = (v) => L + ((W - L - R) * v) / max;
   let s = '';
   for (let i = 0; i <= 4; i++) {
     const gx = L + ((W - L - R) * i) / 4;
-    s += `<line x1="${gx}" x2="${gx}" y1="${T}" y2="${H - 22}" stroke="var(--grid)"/>`;
+    s += `<line x1="${gx}" x2="${gx}" y1="${T}" y2="${H - 28}" stroke="var(--grid)"/>`;
     s += `<text x="${gx}" y="${H - 6}" text-anchor="middle">${i === 0 ? '0 B' : fmt((max * i) / 4)}</text>`;
   }
   apps.forEach((a, i) => {
@@ -425,7 +431,7 @@ function drawTop(d) {
     const bh = rowH - 10;
     const name = a.name.length > 28 ? a.name.slice(0, 27) + '…' : a.name;
     const tip = `<b>${esc(a.name)}</b>${tipRow(ink(a.color), 'Download', fmt(a.rx))}${tipRow(ink(uploadTint(a.color)), 'Upload', fmt(a.tx))}`;
-    s += `<text x="${L - 8}" y="${by + bh / 2 + 4}" text-anchor="end">${esc(name)}</text>`;
+    s += `<text x="${L - 8}" y="${by + bh / 2 + 5}" text-anchor="end">${esc(name)}</text>`;
     s += `<g class="draw-x" style="animation-delay:${i * 40}ms;cursor:default" data-tip="${esc(tip)}">
       <rect x="${L}" y="${by}" width="${x(a.rx) - L}" height="${bh}" fill="${ink(a.color)}"/>
       <rect x="${x(a.rx)}" y="${by}" width="${Math.max(2, x(a.total) - x(a.rx))}" height="${bh}" fill="${ink(uploadTint(a.color))}" rx="4"/></g>`;
@@ -434,7 +440,7 @@ function drawTop(d) {
 }
 
 function drawAppDay(d) {
-  const W = 1000, H = 270, L = 56, R = 6, T = 8, B = 24;
+  const W = widthOf('v-appday'), H = 300, L = 72, R = 6, T = 10, B = 32;
   const app = d.apps.find((a) => a.name === d.cfg.detailApp);
   const up = app.up ?? d.cfg.upShare;
   const n = rangeDays('r-appday', d.days.length);
@@ -458,7 +464,7 @@ function drawAppDay(d) {
   const peakI = vals.reduce((b, v, i) => ((v ?? 0) > (vals[b] ?? 0) ? i : b), 0);
   document.getElementById('appday-sub').textContent = `${app.name}. Heaviest day ${fmtDay(days[peakI].date)} · ${fmt(vals[peakI])}`;
   document.getElementById('v-appday').innerHTML =
-    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(app.name)}, daily usage over ${days.length} days">${yAxis(max, L, W - R, T, H - B)}${bars}${xDates(days, xd, H - 6, Math.max(1, Math.round(days.length / 9)))}</svg>
+    `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(app.name)}, daily usage over ${days.length} days">${yAxis(max, L, W - R, T, H - B)}${bars}${xDates(days, xd, H - 6, every(days.length, W - L - R))}</svg>
     <div class="legend"><span><i style="background:var(--down)"></i>Download</span><span><i style="background:var(--up)"></i>Upload</span></div>`;
 }
 
@@ -694,3 +700,13 @@ document.getElementById('r-appday').addEventListener('change', () => drawAppDay(
 document.addEventListener('themechange', () => drawAll());
 wireTooltip();
 drawAll();
+
+// The charts are drawn to the pixel, so a new width needs a new drawing.
+const gallery = document.getElementById('gallery');
+let drawnAt = gallery.clientWidth;
+let waiting;
+new ResizeObserver(([entry]) => {
+  if (Math.abs(entry.contentRect.width - drawnAt) < 1) return;
+  clearTimeout(waiting);
+  waiting = setTimeout(() => { drawnAt = entry.contentRect.width; drawAll(); }, 150);
+}).observe(gallery);

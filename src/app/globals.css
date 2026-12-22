@@ -1384,39 +1384,13 @@ select.chip option { background: var(--tooltip-bg); color: var(--text); }
 }
 .ssid-name--dim { color: var(--text-faint); font-style: italic; }
 
-/* ------------------------------------------------------------ theme menu */
-
-.theme-menu { position: relative; }
+/* ---------------------------------------------------------- theme button */
 
 /* The icon follows the APPLIED theme, which is on <html> before first paint,
-   so it is right immediately -- the menu's own state loads a moment later. */
+   so it is right immediately. */
 .theme-icon--sun { display: none; }
 :root[data-theme='light'] .theme-icon--sun { display: block; }
 :root[data-theme='light'] .theme-icon--moon { display: none; }
-
-.theme-popover {
-  position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
-  min-width: 9.5rem;
-  display: flex; flex-direction: column;
-  padding: 0.3rem;
-  background: var(--bg-panel);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-pop);
-  animation: fadeUp 160ms var(--ease) both;
-}
-.theme-option {
-  display: flex; align-items: center; gap: 0.5rem;
-  padding: 0.45rem 0.6rem;
-  border: 0; border-radius: 7px;
-  background: none; color: var(--text-dim);
-  font: inherit; font-size: var(--fs-small); text-align: left;
-  cursor: pointer;
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
-}
-.theme-option:hover, .theme-option:focus-visible { background: var(--bg-panel-hover); color: var(--text); }
-.theme-option[aria-checked='true'] { color: var(--accent-bright); font-weight: 600; }
-.theme-check { width: 1em; text-align: center; }
 
 /* --------------------------------------------------------- colour editor */
 

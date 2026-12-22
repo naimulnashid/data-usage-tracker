@@ -92,7 +92,7 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
     padding: 0;
     list-style: none;
     color: var(--text-dim);
-    font-size: 0.9375rem;
+    font-size: var(--fs-small);
   }
 
   .device li {
@@ -129,7 +129,7 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
     display: flex;
     gap: 24px;
     color: var(--text-faint);
-    font-size: 0.8125rem;
+    font-size: var(--fs-caption);
   }
 
   .ret-row {
@@ -141,13 +141,13 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
   }
 
   .ret-label {
-    font-size: 0.9375rem;
+    font-size: var(--fs-small);
   }
 
   .ret-label small {
     display: block;
     color: var(--text-faint);
-    font-size: 0.8125rem;
+    font-size: var(--fs-caption);
   }
 
   .ret-label.strong {
@@ -187,7 +187,7 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-faint);
-    font-size: 0.75rem;
+    font-size: var(--fs-caption);
   }
 
   .ret-reset {

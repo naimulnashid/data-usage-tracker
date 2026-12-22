@@ -4,7 +4,7 @@ import Icon, { type IconName } from './Icon.astro';
 const features: { icon: IconName; title: string; text: string }[] = [
   { icon: 'database', title: 'History that stays', text: 'Every hour appended to SQLite on a second drive, with a consistent backup beside it.' },
   { icon: 'copyCheck', title: 'Counts each byte once', text: "SRUM's total row is never added to the apps' rows, and a re-run inserts nothing." },
-  { icon: 'tag', title: 'Names Windows would show', text: 'Install paths, store package versions and services fold into one app each.' },
+  { icon: 'tag', title: 'Names Windows shows', text: 'Install paths, store package versions and services fold into one app each.' },
   { icon: 'merge', title: 'Your own grouping', text: 'Rename, recolour, hide or merge any app; it is stored with the history.' },
   { icon: 'wifi', title: 'Where it went', text: 'Wi-Fi against wired, every network on a ring, named as the PC sees them.' },
   { icon: 'layoutGrid', title: 'Table or grid', text: 'Every app in a sortable table, or as cards with its logo large.' },
@@ -36,7 +36,7 @@ const features: { icon: IconName; title: string; text: string }[] = [
 
 <style>
   .features {
-    --col-min: 240px;
+    --col-min: 280px;
     padding: 0;
     list-style: none;
   }
@@ -46,6 +46,6 @@ const features: { icon: IconName; title: string; text: string }[] = [
   }
 
   .features p {
-    font-size: 0.9375rem;
+    font-size: var(--fs-body);
   }
 </style>

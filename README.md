@@ -386,9 +386,9 @@ app is then counted as part of that app everywhere, and its detail page's
 Merged apps card separates it again. All of these are stored in the database
 with the history.
 
-**Light or dark.** The sun/moon menu in the top bar switches between a dark
-theme, a light theme, or following your system. It is remembered per browser,
-as is By App's table or grid.
+**Light or dark.** The sun/moon button in the top bar switches between the
+dark and light themes. It is remembered per browser, as is By App's table or
+grid.
 
 **Totals will not match Windows' page exactly, and that is expected.** Windows
 scopes its page to one network; the dashboard counts all of them. Compare
