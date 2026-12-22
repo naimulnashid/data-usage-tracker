@@ -1,7 +1,7 @@
 # Project site
 
 The one-page site for people who find the repository: the problem it solves,
-what it does, every chart the dashboard draws (live), how it works, how to
+what it does, the Android reporter app, every chart the dashboard draws (live), how it works, how to
 install it, and a short FAQ. Built on the **Onyx** design system, on the same
 structure as the AI Usage site.
 
@@ -13,7 +13,7 @@ structure as the AI Usage site.
 | Accent | **The dashboard's own: Tech Blue for the laptop, Android Green for a phone** (`src/lib/accent.ts` in the dashboard), not Onyx's. `data-device` on `<html>` or a section picks the family, as on the dashboard's shell |
 | Icons | Lucide 1.61.0 shapes inlined in `src/components/Icon.astro`; no icon library ships |
 | Charts | `src/scripts/charts.js`: drawn from a fixed seed, so the same on every load and nobody's usage; they follow the dashboard's (`src/components/Charts.tsx`, `WhereItWent.tsx`). `src/styles/charts.css` maps the dashboard's chart tokens onto Onyx's |
-| Screenshots | Imported from `docs/screenshots/` (`npm run demo:shots` in the repo root); Astro resizes them, crops the first screen of each, and serves the dark or light one by theme |
+| Screenshots | Imported from `docs/screenshots/` (`npm run demo:shots` in the repo root); Astro resizes them, crops the first screen of each, and serves the dark or light one by theme. The phone app's three (`npm run demo:phone-shots`) are dark only, as the app is |
 
 `?device=android` opens the chart gallery on the phone.
 

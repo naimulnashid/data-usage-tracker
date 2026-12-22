@@ -84,6 +84,17 @@ counted those bytes.
 
 </details>
 
+**Data Usage Reporter**, the optional Android app that sends a phone's usage to
+the dashboard: on first launch, syncing on its own, and with the cloud inbox
+on. It has one theme, dark, and these settings are invented too
+(`npm run demo:phone-shots`).
+
+<p>
+  <img src="docs/screenshots/android-reporter-setup.webp" width="32%" alt="Data Usage Reporter on first launch: not set up yet, usage access required with a Grant button, and the fields for the dashboard address and token">
+  <img src="docs/screenshots/android-reporter-status.webp" width="32%" alt="Data Usage Reporter working: synced 12 minutes ago, sending to the PC on this network every 6 hours on Wi-Fi only, with a Sync now button">
+  <img src="docs/screenshots/android-reporter-inbox.webp" width="32%" alt="Data Usage Reporter's lower half: the cloud inbox on with the PC's key, the background sync interval from 1 hour to daily, the mobile data switch, and Full resync">
+</p>
+
 ## Features
 
 - **A permanent history of every app's traffic** on the PC, read from SRUM
@@ -110,7 +121,8 @@ counted those bytes.
   packages and service names fold into one app each.
 - **Sync Status**: whether collection is running, the run history, and a
   warning when it has stopped.
-- **Android phones (optional)**: a dependency-free reporter app sends per-app
+- **Android phones (optional)**: **Data Usage Reporter**, a dependency-free
+  app in this repository, sends per-app
   traffic every 6 hours on unmetered networks, straight to the dashboard or
   through an end-to-end encrypted cloud inbox; each phone gets the same pages,
   with tethering kept out of its totals.
@@ -610,6 +622,15 @@ or Edge into `docs/screenshots/`, and stops it. Both sets come from one run, so
 they show the same numbers. It needs a current build, and it refuses to
 capture any page that lists a device other than the demo's two. That way a
 build that ignored `DATA_USAGE_CONFIG` cannot put your own data into an image.
+
+**The phone app's three images** come from an emulator, which the script boots
+headless and read-only if none is running, and stops afterwards. It never
+touches a phone on USB. It needs the Android SDK, an AVD (the first one, or the
+one named in `PHONE_SHOTS_AVD`) and the debug build below:
+
+```bash
+npm run demo:phone-shots
+```
 
 ### Building the phone app
 

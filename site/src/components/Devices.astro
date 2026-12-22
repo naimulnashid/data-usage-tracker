@@ -13,7 +13,7 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
     key: 'android',
     icon: 'smartphone',
     name: 'Android phones',
-    reads: 'Every 6 hours on unmetered networks, from a small reporter app with no dependencies.',
+    reads: 'Every 6 hours on unmetered networks, from <a href="#phone-app">Data Usage Reporter</a>, its own small app.',
     items: ['Per app, Wi-Fi and mobile data', 'Any number of phones, each its own page', 'Android 8.0 or newer'],
   },
 ];
@@ -33,7 +33,7 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
           <article class="card device" data-device={d.key}>
             <span class="icon-tile"><Icon name={d.icon} /></span>
             <h3>{d.name}</h3>
-            <p class="muted">{d.reads}</p>
+            <p class="muted" set:html={d.reads} />
             <ul>{d.items.map((item) => <li><Icon name="check" />{item}</li>)}</ul>
           </article>
         ))

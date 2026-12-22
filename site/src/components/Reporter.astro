@@ -1,0 +1,147 @@
+---
+/**
+ * The Android half's own app. Its screenshots come from
+ * `npm run demo:phone-shots`, on an emulator with invented settings; the app
+ * has one theme, dark, so they do not follow the visitor's.
+ */
+import { getImage } from 'astro:assets';
+import Icon, { type IconName } from './Icon.astro';
+import { screenshotFile } from '../lib/screenshots';
+import { LINKS } from '../lib/site';
+
+const points: { icon: IconName; text: string }[] = [
+  { icon: 'history', text: 'Sends the roughly 90 days Android already holds on its first sync, then adds to them every 6 hours, on Wi-Fi unless you allow mobile data.' },
+  { icon: 'cloudOff', text: 'Posts straight to the dashboard at home, or through an optional inbox that cannot read what it carries.' },
+  { icon: 'shield', text: 'Keeps no usage on the phone, and alerts you after a week without a sync.' },
+  { icon: 'smartphone', text: 'Android 8.0 or newer, no root. Under 1 MB, with no dependencies.' },
+];
+
+const shots = [
+  {
+    name: 'android-reporter-setup',
+    caption: 'First launch',
+    alt: 'Data Usage Reporter on first launch: not set up yet, usage access required with a Grant button, and the fields for the dashboard address and token',
+  },
+  {
+    name: 'android-reporter-status',
+    caption: 'Syncing on its own',
+    alt: 'Data Usage Reporter working: synced 12 minutes ago, sending to the PC on this network every 6 hours on Wi-Fi only, with a Sync now button',
+  },
+  {
+    name: 'android-reporter-inbox',
+    caption: 'With the cloud inbox',
+    alt: "Data Usage Reporter's lower half: the cloud inbox on with the PC's key, the background sync interval from 1 hour to daily, the mobile data switch, and Full resync",
+  },
+];
+const sizes = '(min-width: 1480px) 260px, (min-width: 900px) 19vw, 30vw';
+const images = await Promise.all(
+  shots.map(async (s) => ({
+    ...s,
+    image: await getImage({ src: screenshotFile(s.name), widths: [240, 360, 540, 800], sizes, format: 'webp', quality: 86 }),
+  })),
+);
+---
+
+<section class="section" id="phone-app" data-device="android" aria-labelledby="phone-app-title">
+  <div class="container reporter">
+    <div class="copy">
+      <p class="eyebrow"><Icon name="smartphone" /> The phone app</p>
+      <h2 id="phone-app-title">Data Usage Reporter, for Android.</h2>
+      <p class="lead">Only an app on the phone can read its per-app traffic. This small one reads it and sends it to your PC.</p>
+      <ul>{points.map((p) => <li><Icon name={p.icon} /><span>{p.text}</span></li>)}</ul>
+      <div class="buttons">
+        <a class="button button-primary" href={LINKS.releases}><Icon name="download" /> Get the app</a>
+        <a class="button button-secondary" href={LINKS.phone}><Icon name="arrowRight" /> Phone setup</a>
+      </div>
+    </div>
+
+    <div class="phones">
+      {
+        images.map((s) => (
+          <figure>
+            <img
+              src={s.image.src}
+              srcset={s.image.srcSet.attribute}
+              sizes={sizes}
+              width={1080}
+              height={2424}
+              alt={s.alt}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .reporter {
+    display: grid;
+    gap: 36px;
+  }
+
+  @media (min-width: 900px) {
+    .reporter {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+      gap: 48px;
+      align-items: center;
+    }
+  }
+
+  h2 {
+    /* A display size, as in every section head. */
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+
+  ul {
+    display: grid;
+    gap: 14px;
+    margin: 24px 0 28px;
+    padding: 0;
+    list-style: none;
+    color: var(--text-dim);
+  }
+
+  li {
+    display: flex;
+    gap: 12px;
+  }
+
+  li :global(svg) {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    margin-top: 4px;
+    color: var(--accent-bright);
+  }
+
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+
+  .phones img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* A bezel: the status bar's clock would touch the rounded corner. */
+    padding: clamp(5px, 0.6vw, 9px);
+    border: 1px solid var(--border-strong);
+    border-radius: clamp(16px, 2vw, 30px);
+    background: #000000;
+    box-shadow: var(--shadow-pop);
+  }
+
+  figcaption {
+    margin-top: 12px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: var(--fs-small);
+  }
+</style>
