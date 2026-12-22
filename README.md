@@ -90,9 +90,9 @@ on. It has one theme, dark, and these settings are invented too. The app and its
 source are in [Data Usage (native)](https://github.com/naimulnashid/data-usage-native).
 
 <p>
-  <img src="docs/screenshots/android-reporter-setup.webp" width="32%" alt="Data Usage Reporter on first launch: not set up yet, usage access required with a Grant button, and the fields for the dashboard address and token">
-  <img src="docs/screenshots/android-reporter-status.webp" width="32%" alt="Data Usage Reporter working: synced 12 minutes ago, sending to the PC on this network every 6 hours on Wi-Fi only, with a Sync now button">
-  <img src="docs/screenshots/android-reporter-inbox.webp" width="32%" alt="Data Usage Reporter's lower half: the cloud inbox on with the PC's key, the background sync interval from 1 hour to daily, the mobile data switch, and Full resync">
+  <img src="docs/screenshots/android-reporter-setup.webp" width="32%" alt="Data Usage Reporter on first launch: not set up yet, a Grant usage access button, and the fields for the dashboard address and token">
+  <img src="docs/screenshots/android-reporter-status.webp" width="32%" alt="Data Usage Reporter working: synced 12 minutes ago, sending to the cloud inbox every 6 hours on Wi-Fi only, with a Sync now button">
+  <img src="docs/screenshots/android-reporter-inbox.webp" width="32%" alt="Data Usage Reporter's lower half: the cloud inbox on with the PC's key, the PC's address folded to one line, the background sync interval from 1 hour to daily, the mobile data switch, and Full resync">
 </p>
 
 ## Features
