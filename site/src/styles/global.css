@@ -226,24 +226,6 @@ code {
   margin-bottom: clamp(22px, 2.2vw, 34px);
 }
 
-/* Onyx's label style: the only UPPERCASE on the page. */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: var(--accent-bright);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.eyebrow svg {
-  width: 16px;
-  height: 16px;
-}
-
 .section-head h2 {
   /* A display size: Onyx has none for a landing page's headings. */
   font-size: clamp(1.9rem, 4vw, 2.6rem);

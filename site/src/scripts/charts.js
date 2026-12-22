@@ -724,6 +724,9 @@ function wireTooltip() {
 }
 
 const section = document.getElementById('charts');
+const bar = document.getElementById('device-bar');
+const stick = () => bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(bar).top) + 0.5);
+document.addEventListener('scroll', stick, { passive: true });
 const pickDevice = (b) => {
   device = b.dataset.device;
   document.querySelectorAll('#device-seg [role="radio"]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));

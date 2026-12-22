@@ -17,12 +17,20 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
     items: ['Per app, Wi-Fi and mobile data', 'Any number of phones, each its own page', 'Android 8.0 or newer'],
   },
 ];
+
+// A year, ending today: where each label and its line sit along the bars.
+const ticks = [
+  { at: 0, label: '12 months ago' },
+  { at: 25, label: '9 months' },
+  { at: 50, label: '6 months' },
+  { at: 75, label: '3 months' },
+  { at: 100, label: 'Today' },
+];
 ---
 
 <section class="section" id="devices" aria-labelledby="devices-title">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow"><Icon name="history" /> The problem</p>
       <h2 id="devices-title">Both already count it. Neither keeps it.</h2>
       <p class="lead">Windows forgets after a month or two and loses it all in a reset; Android keeps about 90 days. This keeps everything since it was installed.</p>
     </div>
@@ -43,7 +51,12 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
     <div class="glow retention" role="figure" aria-label="How much history each source keeps">
       <div class="ret-head">
         <span class="ret-title">How much history survives</span>
-        <span class="ret-scale"><span>12 months ago</span><span>today</span></span>
+      </div>
+      <div class="ret-row ret-scale" aria-hidden="true">
+        <span></span>
+        <div class="ret-ticks">
+          {ticks.map((t) => <span style={`left:${t.at}%`}>{t.label}</span>)}
+        </div>
       </div>
       <div class="ret-row">
         <div class="ret-label">Windows Settings<small>rolling 30 to 60 days</small></div>
@@ -51,7 +64,7 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
       </div>
       <div class="ret-row">
         <div class="ret-label">After a Windows reset<small>the database is on C:</small></div>
-        <div class="ret-track"><span class="ret-empty">nothing</span><span class="ret-reset" style="left:96%"></span></div>
+        <div class="ret-track"><span class="ret-empty">nothing</span><span class="ret-reset" style="left:96%"><b>Reset</b></span></div>
       </div>
       <div class="ret-row">
         <div class="ret-label">Android<small>about 90 days</small></div>
@@ -125,11 +138,26 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
     font-weight: 600;
   }
 
-  .ret-scale {
-    display: flex;
-    gap: 24px;
+  .ret-ticks {
+    position: relative;
+    height: 1.5em;
     color: var(--text-faint);
     font-size: var(--fs-caption);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ret-ticks span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .ret-ticks span:first-child {
+    transform: none;
+  }
+
+  .ret-ticks span:last-child {
+    transform: translateX(-100%);
   }
 
   .ret-row {
@@ -160,6 +188,15 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
     border-radius: var(--radius-pill);
     background: var(--surface-inset);
     border: 1px solid var(--border);
+  }
+
+  /* The quarters of the year, under the bars. */
+  .ret-track::before {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--border-strong) calc(25% - 1px) 25%);
+    clip-path: inset(0 2px 0 0);
   }
 
   .ret-fill {
@@ -196,5 +233,18 @@ const devices: { key: string; icon: IconName; name: string; reads: string; items
     bottom: -4px;
     width: 2px;
     background: var(--danger);
+  }
+
+  .ret-reset b {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 6px;
+    background: var(--surface);
+    color: var(--danger);
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    line-height: 1.5;
   }
 </style>

@@ -17,12 +17,11 @@ const ranges = [
 
 <section class="section" id="charts" data-device="windows" aria-labelledby="charts-title">
   <div class="container">
-    <div class="charts-head section-head">
-      <div>
-        <p class="eyebrow"><Icon name="chart" /> Live charts</p>
-        <h2 id="charts-title">Every chart in the dashboard, live.</h2>
-        <p class="lead"><Icon name="pointer" class="inline-icon" /> Hover, sort and switch device. Every number is invented.</p>
-      </div>
+    <div class="section-head">
+      <h2 id="charts-title">Every chart in the dashboard, live.</h2>
+      <p class="lead"><Icon name="pointer" class="inline-icon" /> Hover, sort and switch device. Every number is invented.</p>
+    </div>
+    <div class="seg-bar" id="device-bar">
       <div class="seg" id="device-seg" role="radiogroup" aria-label="Device">
         <button role="radio" aria-checked="true" data-device="windows"><Icon name="laptop" />Laptop</button>
         <button role="radio" aria-checked="false" data-device="android"><Icon name="smartphone" />Phone</button>
@@ -59,7 +58,7 @@ const ranges = [
           <div class="viz-bar">
             <p>The average day, never a total: a range can hold five Mondays and four Sundays.</p>
             <label class="range"><Icon name="clock" /><span class="visually-hidden">Range</span>
-              <select id="r-week">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select>
+              <select id="r-week">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select><Icon name="chevronDown" class="chevron" />
             </label>
           </div>
           <div class="chart" id="v-week"></div>
@@ -83,7 +82,7 @@ const ranges = [
         <div class="viz-bar">
           <p>Each range ranks its own top eight. Apps keep their brand colour, held inside a lightness band so pale brands stay visible in both themes.</p>
           <label class="range"><Icon name="clock" /><span class="visually-hidden">Range</span>
-            <select id="r-stack">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select>
+            <select id="r-stack">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select><Icon name="chevronDown" class="chevron" />
           </label>
         </div>
         <div class="chart" id="v-stack"></div>
@@ -101,7 +100,7 @@ const ranges = [
         <div class="viz-bar">
           <p id="appday-sub">The heaviest day of the range sits in the subtitle.</p>
           <label class="range"><Icon name="clock" /><span class="visually-hidden">Range</span>
-            <select id="r-appday">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select>
+            <select id="r-appday">{ranges.map(([v, l]) => <option value={v} selected={v === '30'}>{l}</option>)}</select><Icon name="chevronDown" class="chevron" />
           </label>
         </div>
         <div class="chart" id="v-appday"></div>

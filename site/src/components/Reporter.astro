@@ -45,7 +45,6 @@ const images = await Promise.all(
 <section class="section" id="phone-app" data-device="android" aria-labelledby="phone-app-title">
   <div class="container reporter">
     <div class="copy">
-      <p class="eyebrow"><Icon name="smartphone" /> The phone app</p>
       <h2 id="phone-app-title">Data Usage Reporter, for Android.</h2>
       <p class="lead">Only an app on the phone can read its per-app traffic. This small one reads it and sends it to your PC.</p>
       <ul>{points.map((p) => <li><Icon name={p.icon} /><span>{p.text}</span></li>)}</ul>

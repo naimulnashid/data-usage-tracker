@@ -2,10 +2,11 @@
 import Icon from './Icon.astro';
 import { LINKS } from '../lib/site';
 
-const steps = [
+// The two commands are the README's, whole: they run whatever the PC's script policy is.
+const steps: { title: string; text: string; command?: string }[] = [
   { title: 'Clone and install', text: '<code>npm install</code>, then set the database path in <code>config/collector.json</code> and a password in <code>.env.local</code>.' },
-  { title: 'Register the tasks', text: 'Once, from an Administrator PowerShell: <code>scripts\\register-task.ps1 -RunNow</code>. It collects straight away.' },
-  { title: 'Start the dashboard', text: '<code>scripts\\install-autostart.ps1</code> starts it at every logon, at <code>localhost:7843</code>.' },
+  { title: 'Register the tasks', text: 'Once, from an Administrator PowerShell in that folder. It collects straight away.', command: 'powershell -ExecutionPolicy Bypass -File scripts\\register-task.ps1 -RunNow' },
+  { title: 'Start the dashboard', text: 'This starts it at every logon, at <code>localhost:7843</code>.', command: 'powershell -ExecutionPolicy Bypass -File scripts\\install-autostart.ps1' },
   { title: 'Add a phone, if you like', text: 'Install <a href="#phone-app">Data Usage Reporter</a> from a release and give it the dashboard\'s address and token.' },
 ];
 
@@ -21,7 +22,6 @@ const needs = [
 <section class="section" id="install" aria-labelledby="install-title">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">Install</p>
       <h2 id="install-title">Four steps, from a clone.</h2>
       <p class="lead">It runs from the repository as scheduled scripts and a local server, so there is no installer. The README walks through each step.</p>
     </div>
@@ -44,6 +44,12 @@ const needs = [
               <div>
                 <h3>{s.title}</h3>
                 <p class="muted" set:html={s.text} />
+                {s.command && (
+                  <div class="command">
+                    <code>{s.command}</code>
+                    <button type="button" aria-label={`Copy: ${s.title}`} title="Copy" hidden><Icon name="copy" /><Icon name="check" class="done" /></button>
+                  </div>
+                )}
               </div>
             </li>
           ))
@@ -52,6 +58,32 @@ const needs = [
     </div>
   </div>
 </section>
+
+<script>
+  // The button appears only where copying works: a script and a secure page.
+  if (navigator.clipboard)
+    document.querySelectorAll<HTMLButtonElement>('.command button').forEach((button) => {
+      button.hidden = false;
+      let back: ReturnType<typeof setTimeout>;
+      button.addEventListener('click', async () => {
+        const code = button.parentElement!.querySelector('code')!;
+        try {
+          await navigator.clipboard.writeText(code.textContent!);
+        } catch {
+          // The browser refused: select the command instead, ready for Ctrl+C.
+          getSelection()!.selectAllChildren(code);
+          return;
+        }
+        button.classList.add('copied');
+        button.title = 'Copied';
+        clearTimeout(back);
+        back = setTimeout(() => {
+          button.classList.remove('copied');
+          button.title = 'Copy';
+        }, 1800);
+      });
+    });
+</script>
 
 <style>
   .install {
@@ -63,7 +95,8 @@ const needs = [
      left, the card on the right. */
   @media (min-width: 960px) {
     .install {
-      grid-template-columns: 1.2fr 1fr;
+      /* Wide enough for a whole command at 1280, the width phones get. */
+      grid-template-columns: 1.7fr 1fr;
       align-items: start;
     }
 
@@ -102,6 +135,70 @@ const needs = [
     font-size: var(--fs-body);
     font-weight: 600;
     margin: 5px 0 4px;
+  }
+
+  .steps li > div {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .command {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 5px 5px 5px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface-inset);
+  }
+
+  .command code {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    font-size: var(--fs-caption);
+    overflow-wrap: anywhere;
+  }
+
+  .command button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: none;
+    color: var(--text-dim);
+    cursor: pointer;
+  }
+
+  .command button[hidden] {
+    display: none;
+  }
+
+  .command button:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  .command button :global(svg) {
+    width: 17px;
+    height: 17px;
+  }
+
+  .command button :global(.done),
+  .command button.copied :global(svg) {
+    display: none;
+  }
+
+  .command button.copied :global(.done) {
+    display: block;
+    color: var(--accent-bright);
   }
 
   .needs {

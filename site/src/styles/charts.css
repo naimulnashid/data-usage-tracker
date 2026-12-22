@@ -44,9 +44,17 @@
 .inline-icon { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; margin-right: 4px; }
 /* chart gallery */
 .gallery small, .tip small { font-size: var(--fs-caption); }
-.charts-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
-.charts-head > div:first-child { flex: 1 1 520px; }
-.charts-head .section-lede { margin-bottom: 0; }
+/* The switch stays under the header through the whole section, which is most of
+   the page; once stuck it is a second row of the header, across the window. */
+.seg-bar {
+  position: sticky; top: calc(var(--topbar-min-h) + 1px); z-index: 40;
+  margin: 0 calc(50% - 50vw) 14px; padding: 8px calc(50vw - 50%);
+  border-bottom: 1px solid transparent;
+}
+.seg-bar.stuck {
+  background: var(--topbar-bg); border-bottom-color: var(--page-line);
+  backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
 .gallery { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 /* Two cards that belong together, half width each: By day of week and By month. */
 .pair { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
@@ -182,10 +190,13 @@ td.total { font-weight: 600; }
 /* A chart's own range, as in the dashboard (components/RangeMenu.tsx). */
 .viz-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 6px 0 16px; }
 .viz-bar p { color: var(--text-dim); font-size: var(--fs-body); margin: 0; }
-.range { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 5px 10px 5px 9px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text-dim); font-size: var(--fs-caption); }
+.range { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 5px 10px 5px 9px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text-dim); font-size: var(--fs-caption); }
 .range svg { width: 14px; height: 14px; }
+.range:hover { color: var(--text); background: var(--surface-inset); }
 .range:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
-.range select { appearance: none; border: 0; background: transparent; color: var(--text); font: 500 var(--fs-caption) var(--font-sans); cursor: pointer; outline: none; padding-right: 2px; }
+.range select { appearance: none; border: 0; background: transparent; color: var(--text); font: 500 var(--fs-caption) var(--font-sans); cursor: pointer; outline: none; padding-right: 20px; margin-right: -4px; }
+/* Under the select, which keeps the click: its own arrow went with its look. */
+.range .chevron { position: absolute; right: 9px; pointer-events: none; }
 .range select option { background: var(--popover); color: var(--text); }
 
 /* Where it went: the kind figures with their icons, then the ring. */
