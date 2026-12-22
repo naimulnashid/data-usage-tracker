@@ -1,7 +1,7 @@
 ---
 /**
- * The Android half's own app. Its screenshots come from
- * `npm run demo:phone-shots`, on an emulator with invented settings; the app
+ * The Android half's own app, which lives in data-usage-native. Its
+ * screenshots are copied from there: an emulator, invented settings. The app
  * has one theme, dark, so they do not follow the visitor's.
  */
 import { getImage } from 'astro:assets';
@@ -50,7 +50,7 @@ const images = await Promise.all(
       <p class="lead">Only an app on the phone can read its per-app traffic. This small one reads it and sends it to your PC.</p>
       <ul>{points.map((p) => <li><Icon name={p.icon} /><span>{p.text}</span></li>)}</ul>
       <div class="buttons">
-        <a class="button button-primary" href={LINKS.releases}><Icon name="download" /> Get the app</a>
+        <a class="button button-primary" href={LINKS.phoneApp}><Icon name="download" /> Get the app</a>
         <a class="button button-secondary" href={LINKS.phone}><Icon name="arrowRight" /> Phone setup</a>
       </div>
     </div>

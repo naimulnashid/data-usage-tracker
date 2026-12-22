@@ -4,7 +4,7 @@
  * Why an inbox at all: a phone used to post straight to this dashboard on the
  * LAN, so its address changed with every router reboot and every other house,
  * and nothing could be sent while the laptop was off. The inbox is a fixed
- * HTTPS address (a Supabase Edge Function, `supabase/functions/inbox`) that
+ * HTTPS address (a Supabase Edge Function, in data-usage-native's `supabase/`) that
  * the phone posts to from anywhere; the laptop empties it whenever it is on,
  * through the same `validatePayload` + `ingestAndroid` a direct upload uses.
  *

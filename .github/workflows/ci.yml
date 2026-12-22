@@ -57,24 +57,3 @@ jobs:
           }
           if ($bad) { exit 1 }
           Write-Host "All scripts parse and are pure ASCII."
-
-  android:
-    name: Android reporter (assembleDebug)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: android
-    steps:
-      - uses: actions/checkout@v7
-      # The wrapper jar is a binary committed to the repo; check it is Gradle's.
-      - uses: gradle/actions/wrapper-validation@v6
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '17'
-      # A checkout may carry a machine's own local.properties: its SDK path and
-      # a signing.properties line pointing at a key on that machine's drive.
-      # Neither exists on a runner, and the build rightly refuses a named key
-      # it cannot find. CI builds debug, which signs with nothing of ours.
-      - run: rm -f local.properties
-      - run: ./gradlew --no-daemon assembleDebug

@@ -292,7 +292,6 @@ async function main(): Promise<void> {
   dayChecks();
   heatmapChecks();
   await securityChecks();
-  await inboxFunctionChecks();
 
   console.log(failures === 0 ? '\nAll checks passed.\n' : `\n${failures} check(s) FAILED.\n`);
   process.exitCode = failures === 0 ? 0 : 1;
@@ -882,65 +881,6 @@ async function securityChecks(): Promise<void> {
   check('search: accents are ignored', matchesQuery(searchText(['Café Finder']), queryWords('cafe')));
   check('search: spaces alone are no query', queryWords('   ').length === 0);
   check('search: a missing base name is skipped', searchText(['Edge', undefined, null]) === 'edge');
-}
-
-/**
- * The cloud inbox's Edge Function, run here against a stubbed Deno and a
- * stubbed PostgREST: its routing, its body caps and the app scoping of every
- * write. The real deployment is not reached; nothing here needs a network.
- */
-async function inboxFunctionChecks(): Promise<void> {
-  console.log('\n== inbox function ==');
-  const token = 'selftest-token-'.padEnd(32, 'x');
-  const digest = createHash('sha256').update(token).digest('hex');
-  const writes: string[] = [];
-  let handler: ((r: Request) => Promise<Response>) | undefined;
-  const g = globalThis as unknown as { Deno?: unknown; fetch: typeof fetch };
-  const realFetch = g.fetch;
-  g.Deno = {
-    env: { get: (k: string) => (k === 'SUPABASE_URL' ? 'http://db.invalid' : 'service-key') },
-    serve: (h: (r: Request) => Promise<Response>) => { handler = h; },
-  };
-  g.fetch = (async (url: string, init: RequestInit = {}) => {
-    const path = String(url).replace('http://db.invalid/rest/v1/', '');
-    if (path.startsWith('inbox_keys')) {
-      // One key, for data-usage's drain role only.
-      const mine = path.includes('app=eq.data-usage') && path.includes('role=eq.drain');
-      return new Response(JSON.stringify(mine ? [{ token_sha256: digest }] : []));
-    }
-    if (init.method && init.method !== 'GET') writes.push(`${init.method} ${path}`);
-    return new Response('[]');
-  }) as typeof fetch;
-  try {
-    // By URL, so tsc does not pull Deno code into this project's typecheck.
-    await import(new URL('../supabase/functions/inbox/index.ts', import.meta.url).href);
-    const call = async (path: string, body: BodyInit, headers: Record<string, string> = {}) => {
-      writes.length = 0;
-      const init = { method: 'POST', headers: { authorization: `Bearer ${token}`, ...headers }, body, duplex: 'half' };
-      return (await handler!(new Request(`http://fn.invalid/functions/v1/inbox${path}`, init as RequestInit))).status;
-    };
-    const chunks = (n: number) => new ReadableStream({
-      start(c) { for (let i = 0; i < n; i++) c.enqueue(new Uint8Array(64 * 1024)); c.close(); },
-    });
-    const ack = (o: unknown) => JSON.stringify(o);
-
-    check('ack deletes only within its own app',
-      await call('/ack', ack({ done: [1, 2] })) === 200
-        && writes.join() === 'DELETE inbox_envelopes?app=eq.data-usage&id=in.(1,2)', writes.join());
-    check('ack drops ids that are not positive safe integers',
-      await call('/ack', ack({ done: [0, -1, 1.5, 1e300, '7', 5] })) === 200
-        && writes.join() === 'DELETE inbox_envelopes?app=eq.data-usage&id=in.(5)', writes.join());
-    check('ack refuses too many ids before writing anything',
-      await call('/ack', ack({ done: Array.from({ length: 101 }, (_, i) => i + 1) })) === 413
-        && writes.length === 0, writes.join());
-    check('ack refuses a body past its cap, chunked or not',
-      await call('/ack', chunks(16)) === 413 && writes.length === 0);
-    check("another app's mailbox refuses this app's drain token",
-      await call('/screen-time/ack', ack({ done: [1] })) === 401 && writes.length === 0);
-  } finally {
-    g.fetch = realFetch;
-    delete g.Deno;
-  }
 }
 
 main().catch((err) => {

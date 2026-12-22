@@ -22,7 +22,8 @@ export const SITE = {
 
 export const LINKS = {
   repo: REPO,
-  // The latest release page, not a file: the phone app's asset name carries its version.
+  // The phone app is released from the native app's repository.
+  phoneApp: 'https://github.com/naimulnashid/data-usage-native/releases/latest',
   releases: `${REPO}/releases/latest`,
   issues: `${REPO}/issues`,
   license: file('LICENSE'),

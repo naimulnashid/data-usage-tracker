@@ -12,7 +12,7 @@
  *   npm run inbox -- key           print the public key and its fingerprint
  *
  * Setting one up, once: create a Supabase project, apply
- * supabase/migrations/*.sql, deploy supabase/functions/inbox with JWT
+ * the migrations and deploy the function in data-usage-native's supabase/ with JWT
  * verification OFF, set `inbox` in config/collector.json, then `keygen`,
  * `drain-token`, and run what `sql` prints in the project's SQL editor.
  *

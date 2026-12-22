@@ -4,7 +4,7 @@ import type { ImageMetadata } from 'astro';
  * The README's screenshots, imported from docs/screenshots so the site and the
  * README always show the same images. `npm run demo:shots` regenerates them
  * from invented demo data, each page dark and `-light` from one run, and
- * `npm run demo:phone-shots` the phone app's.
+ * the phone app's are copied from data-usage-native.
  */
 const files = import.meta.glob<ImageMetadata>('../../../docs/screenshots/*.webp', {
   eager: true,

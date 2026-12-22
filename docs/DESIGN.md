@@ -260,7 +260,8 @@ What keeps it safe:
 
 ## The Android half
 
-The phone reports through an app in `android/` that reads
+The phone reports through an app in [another
+repository](https://github.com/naimulnashid/data-usage-native/tree/main/android) that reads
 `NetworkStatsManager` on the device, **not** through `adb` and `dumpsys`. A VPN
 network is reported under both its own transport and the one beneath it, so the
 raw dump double-counts every byte that crossed a VPN; the public API resolves

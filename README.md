@@ -86,8 +86,8 @@ counted those bytes.
 
 **Data Usage Reporter**, the optional Android app that sends a phone's usage to
 the dashboard: on first launch, syncing on its own, and with the cloud inbox
-on. It has one theme, dark, and these settings are invented too
-(`npm run demo:phone-shots`).
+on. It has one theme, dark, and these settings are invented too. The app and its
+source are in [Data Usage (native)](https://github.com/naimulnashid/data-usage-native).
 
 <p>
   <img src="docs/screenshots/android-reporter-setup.webp" width="32%" alt="Data Usage Reporter on first launch: not set up yet, usage access required with a Grant button, and the fields for the dashboard address and token">
@@ -122,7 +122,7 @@ on. It has one theme, dark, and these settings are invented too
 - **Sync Status**: whether collection is running, the run history, and a
   warning when it has stopped.
 - **Android phones (optional)**: **Data Usage Reporter**, a dependency-free
-  app in this repository, sends per-app
+  app from [Data Usage (native)](https://github.com/naimulnashid/data-usage-native), sends per-app
   traffic every 6 hours on unmetered networks, straight to the dashboard or
   through an end-to-end encrypted cloud inbox; each phone gets the same pages,
   with tethering kept out of its totals.
@@ -234,15 +234,14 @@ build finishes. Pages fail while the build runs.
 
 Set `ANDROID_INGEST_TOKEN` and `DASHBOARD_HOST=0.0.0.0` (see
 [Configuration](#configuration)), then install the app. The simplest way is the
-signed APK attached to the newest
-[release](https://github.com/naimulnashid/data-usage-tracker/releases) that
-carries one:
+signed APK attached to the newest [Data Usage (native)
+release](https://github.com/naimulnashid/data-usage-native/releases); the app and its
+source moved to that repository on 2026-12-22, and work with this dashboard as
+before:
 
 ```bash
-adb install -r data-usage-reporter-1.5.2.apk
+adb install -r data-usage-reporter-1.6.0.apk
 ```
-
-Or build it yourself (see [Development](#development)).
 
 On Xiaomi's MIUI, `adb install` is refused unless Developer options → **Install
 via USB** is on; without that, `adb push` the APK to the phone and install it
@@ -347,8 +346,10 @@ It runs on Supabase's free tier, as one Edge Function and two tables. The
 same function serves the sibling Screen Time Tracker as a separate mailbox,
 so one free project covers both:
 
-1. Create a Supabase project. Run `supabase/migrations/*.sql` in order in its
-   SQL editor, and deploy `supabase/functions/inbox` with **JWT verification off**
+1. Create a Supabase project. From [Data Usage
+   (native)](https://github.com/naimulnashid/data-usage-native/tree/main/supabase),
+   run `supabase/migrations/*.sql` in order in its SQL editor, and deploy
+   `supabase/functions/inbox` with **JWT verification off**
    (the function checks its own tokens):
    `supabase functions deploy inbox --no-verify-jwt`.
 2. In `config/collector.json`, set
@@ -364,7 +365,7 @@ so one free project covers both:
    Run the SQL that the last one prints in the SQL editor. It holds SHA-256
    digests only.
 4. Rebuild and restart the dashboard. On the phone, at home, press **Set up
-   cloud inbox from the dashboard**. The app fetches the inbox address and the
+   cloud inbox** (app 1.6.0: **Set up from the PC**). The app fetches the inbox address and the
    PC's key over the LAN (never from the inbox, which could swap the key) and
    shows the key's fingerprint; `npm run inbox -- key` prints the same one.
 
@@ -622,41 +623,6 @@ or Edge into `docs/screenshots/`, and stops it. Both sets come from one run, so
 they show the same numbers. It needs a current build, and it refuses to
 capture any page that lists a device other than the demo's two. That way a
 build that ignored `DATA_USAGE_CONFIG` cannot put your own data into an image.
-
-**The phone app's three images** come from an emulator, which the script boots
-headless and read-only if none is running, and stops afterwards. It never
-touches a phone on USB. It needs the Android SDK, an AVD (the first one, or the
-one named in `PHONE_SHOTS_AVD`) and the debug build below:
-
-```bash
-npm run demo:phone-shots
-```
-
-### Building the phone app
-
-From `android\`, with a JDK as `JAVA_HOME` (Android Studio's bundled one works):
-
-```bash
-cd android && .\gradlew.bat assembleDebug
-```
-
-```bash
-adb install -r android\app\build\outputs\apk\debug\app-debug.apk
-```
-
-To sign release builds with a key of your own, create one with `keytool
--genkeypair` and keep it outside the repo, next to a properties file holding
-`storeFile` (relative to that file), `storePassword`, `keyAlias` and
-`keyPassword`. Then point `android\local.properties` at that file:
-
-```
-signing.properties=D\:/path/to/keystore.properties
-```
-
-`.\gradlew.bat assembleRelease` then writes a signed `app-release.apk`. Without
-that line a release build comes out unsigned, and with it a missing or
-unfinished file fails the build. **Back the key up**: without it, no future
-build can update the installed app.
 
 ## Contributing, license and support
 

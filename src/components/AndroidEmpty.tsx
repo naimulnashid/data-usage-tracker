@@ -16,7 +16,7 @@ export function AndroidEmpty() {
       </div>
 
       <Card hover={false}>
-        <CardTitle sub="The app lives in android/ and is installed with `adb install`.">
+        <CardTitle sub="Install Data Usage Reporter from the data-usage-native releases.">
           Setting up the reporter
         </CardTitle>
         <ul className="prose-list">

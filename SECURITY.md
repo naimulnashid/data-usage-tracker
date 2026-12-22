@@ -30,7 +30,8 @@ This is a local tool, so the interesting boundaries are local ones:
   steer its writes elsewhere, is in scope.
 - **The phone ingest endpoint** (`/api/android/ingest`), authenticated by a
   bearer token.
-- **The Android app**, which uploads to an address the user enters.
+- **The Android app** is in [Data Usage (native)](https://github.com/naimulnashid/data-usage-native);
+  report anything about it there.
 
 Out of scope: anything requiring an already-elevated attacker, physical access
 to an unlocked machine, or a deliberately weakened configuration (a short
