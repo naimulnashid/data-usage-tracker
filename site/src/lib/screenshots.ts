@@ -16,7 +16,7 @@ export interface Screenshot {
   light: ImageMetadata;
 }
 
-/** One image by its file name, for the phone app, which has a single theme. */
+/** One image by its file name. */
 export function screenshotFile(file: string): ImageMetadata {
   const hit = Object.entries(files).find(([path]) => path.endsWith(`/${file}.webp`));
   if (!hit) throw new Error(`docs/screenshots/${file}.webp is missing`);

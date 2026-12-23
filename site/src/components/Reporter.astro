@@ -1,12 +1,12 @@
 ---
 /**
  * The Android half's own app, which lives in data-usage-native. Its
- * screenshots are copied from there: an emulator, invented settings. The app
- * has one theme, dark, so they do not follow the visitor's.
+ * screenshots are copied from there: an emulator, invented settings. Each is
+ * there dark and light, and the page's theme picks one.
  */
 import { getImage } from 'astro:assets';
 import Icon, { type IconName } from './Icon.astro';
-import { screenshotFile } from '../lib/screenshots';
+import { screenshot } from '../lib/screenshots';
 import { LINKS } from '../lib/site';
 
 const points: { icon: IconName; text: string }[] = [
@@ -35,10 +35,13 @@ const shots = [
 ];
 const sizes = '(min-width: 1480px) 260px, (min-width: 900px) 19vw, 30vw';
 const images = await Promise.all(
-  shots.map(async (s) => ({
-    ...s,
-    image: await getImage({ src: screenshotFile(s.name), widths: [240, 360, 540, 800], sizes, format: 'webp', quality: 86 }),
-  })),
+  shots.map(async (s) => {
+    const { dark, light } = screenshot(s.name);
+    const [d, l] = await Promise.all(
+      [dark, light].map((src) => getImage({ src, widths: [240, 360, 540, 800], sizes, format: 'webp', quality: 86 })),
+    );
+    return { ...s, themes: [{ theme: 'dark', image: d }, { theme: 'light', image: l }] };
+  }),
 );
 ---
 
@@ -58,16 +61,19 @@ const images = await Promise.all(
       {
         images.map((s) => (
           <figure>
-            <img
-              src={s.image.src}
-              srcset={s.image.srcSet.attribute}
-              sizes={sizes}
-              width={1080}
-              height={2424}
-              alt={s.alt}
-              loading="lazy"
-              decoding="async"
-            />
+            {s.themes.map(({ theme, image }) => (
+              <img
+                class={`shot-${theme}`}
+                src={image.src}
+                srcset={image.srcSet.attribute}
+                sizes={sizes}
+                width={1080}
+                height={2424}
+                alt={s.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            ))}
             <figcaption>{s.caption}</figcaption>
           </figure>
         ))
@@ -135,6 +141,17 @@ const images = await Promise.all(
     border-radius: clamp(16px, 2vw, 30px);
     background: #000000;
     box-shadow: var(--shadow-pop);
+  }
+
+  /* Lazy and not displayed, so the other theme's image is never fetched. */
+  .phones .shot-light,
+  :global([data-theme='light']) .phones .shot-dark {
+    display: none;
+  }
+
+  :global([data-theme='light']) .phones .shot-light {
+    display: block;
+    background: #e6e6ea;
   }
 
   figcaption {
