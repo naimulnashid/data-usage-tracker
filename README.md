@@ -3,7 +3,6 @@
 [![CI](https://github.com/naimulnashid/data-usage-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/naimulnashid/data-usage-tracker/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/naimulnashid/data-usage-tracker)](https://github.com/naimulnashid/data-usage-tracker/releases/latest)
 [![MIT license](https://img.shields.io/github/license/naimulnashid/data-usage-tracker)](LICENSE)
-[![Website](https://img.shields.io/badge/website-live-2F80ED)](https://data-usage-tracker-site.vercel.app/)
 
 A local dashboard that makes per-app network usage history **permanent**, for a
 Windows PC and, optionally, Android phones.
@@ -15,8 +14,11 @@ only an app on the device can read it per app.
 
 This project copies both into a SQLite database on a drive that survives a
 reset, and shows them in a Next.js dashboard that runs on your own machine.
-**[See it on the project site](https://data-usage-tracker-site.vercel.app/)**:
-how it works, every chart it draws (live, on invented data) and every feature.
+
+> **Replaced by a native app.** [Data Usage](https://github.com/naimulnashid/data-usage-native)
+> does all of this as a Windows app, with nothing to host: start there instead
+> ([see it](https://data-usage-native-site.vercel.app/)). This dashboard still
+> works, and stays here as it is.
 
 - **Local only.** The history stays on your PC: no account, no telemetry.
   The one optional outbound connection is the phones' end-to-end encrypted
