@@ -91,4 +91,5 @@ site/.astro/
 /public/apps_logo/pixel-8/
 
 # Video working files: narration, captures and renders, about 1 GB.
-/video/
+/video/*
+!/video/tour/
