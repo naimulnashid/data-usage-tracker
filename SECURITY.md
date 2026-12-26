@@ -1,5 +1,10 @@
 # Security policy
 
+> **This project is retired and gets no more fixes, security fixes included.**
+> Use [Data Usage, the native app](https://github.com/naimulnashid/data-usage-native), and report
+> problems with it there. What follows describes the project while it was
+> maintained.
+
 ## Reporting a vulnerability
 
 Please report security issues **privately**, through GitHub's

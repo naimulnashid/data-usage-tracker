@@ -15,10 +15,11 @@ only an app on the device can read it per app.
 This project copies both into a SQLite database on a drive that survives a
 reset, and shows them in a Next.js dashboard that runs on your own machine.
 
-> **Replaced by a native app.** [Data Usage](https://github.com/naimulnashid/data-usage-native)
-> does all of this as a Windows app, with nothing to host: start there instead
-> ([see it](https://data-usage-native-site.vercel.app/)). This dashboard still
-> works, and stays here as it is.
+> **Retired: use the native app.** [Data Usage](https://github.com/naimulnashid/data-usage-native)
+> replaced this dashboard in December 2026. It does all of this as a Windows
+> app, with nothing to host ([see it](https://data-usage-native-site.vercel.app/)).
+> This project gets no more updates or fixes. The code and this README stay up
+> for reference.
 
 - **Local only.** The history stays on your PC: no account, no telemetry.
   The one optional outbound connection is the phones' end-to-end encrypted
@@ -628,11 +629,7 @@ build that ignored `DATA_USAGE_CONFIG` cannot put your own data into an image.
 
 ## Contributing, license and support
 
-Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
-Please do not include your own usage data, device names or network names in
-reports.
+This project is retired, so issues and pull requests here are not worked on.
+For the native app, use [its repository](https://github.com/naimulnashid/data-usage-native).
 
 Released under the [MIT](LICENSE) license.
-
-Questions and bug reports go to the
-[issue tracker](https://github.com/naimulnashid/data-usage-tracker/issues).

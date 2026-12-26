@@ -1,5 +1,9 @@
 # Contributing
 
+> **This project is retired.** Issues and pull requests here are not worked on;
+> please take them to [Data Usage, the native app](https://github.com/naimulnashid/data-usage-native).
+> What follows describes how it was run.
+
 Thanks for looking. This is a personal tool shared as is, so the bar is: keep
 it working for its one real use, and keep it honest about its numbers.
 
